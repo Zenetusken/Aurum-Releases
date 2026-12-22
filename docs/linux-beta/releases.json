@@ -1,6 +1,24 @@
 [
   {
     "channel": "linux-beta",
+    "notes": "## Aurum Beta 5 for Linux x64\n\nThis release hardens the desktop updater/restart pipeline and the document processing, statement synchronization, and portfolio accounting engine, and introduces database migration `009`.\n\n### Document processing & accounting\n\n- **RBC PDF, CSV, and annual parsers:** Fixed ReDoS backtracking on long activity lines, French fractional share counts and FX conversion details, signed debits, wide-margin layouts, multi-word activity codes, `INTEREST` withholding, `Combined Total` CSV resets, single-subtotal annual charges, and account-heading detection so balance lines never override registration detection.\n- **Statement sync & migration `009`:** Added immutability and ownership database triggers, shared-root sub-account separation (e.g., TFSA vs RRSP sharing an 8-digit root) with `sourceKeys` file attribution for merged monthly + annual and legacy uploads, immutable cross-batch ticker renames with clean rollback, `DLR.U.TO` and Canadian mutual fund (`RBF556`) support, odd-lot sells, reverse splits, 1-to-1 same-day FX pairing, and 1st-of-month manual backfill detection.\n- **Accounting & reconciliation:** Fixed pre-split historical quote scaling, separated native USD book cost from CRA CAD tax ACB on USD Return of Capital, added pre-flow TWR checkpoints and zero-opening MWR handling, decoupled settlement-date custody from trade-date replay, tightened month-end coverage rules, and added gross cash inflow/outflow checks.\n- **Imports & UX:** Isolated Excel (`.xlsx`) parsing in a memory-bounded Worker with ZIP-bomb checks; preserved `CASH` ETF rows in CSV imports; fixed positive import quality category totals, native `C$`/`$` snapshot formatting, client-side 10 MB checks, `uploadedCutoffs`, focus stability while typing, RBC lot book-cost validation, and CSV formula guards.\n\n### Desktop updater, installer & restart lifecycle\n\n- Replaced ad-hoc restart logic with a coordinated `RestartCoordinator` that runs preflight checks before shutting down active workspaces, prevents premature quit races during updates, and recovers cleanly to the launcher if administrator elevation is cancelled or an update fails.\n- Added root-verified Linux package updates with SHA-256 verification, tightened Electron fuses and launcher preload isolation, and hardened strategy sandbox execution.\n\n### Updating from Linux Beta 2\n\nOpen **Aurum Beta \u2192 Settings \u2192 System** and save an encrypted workspace backup before updating. Choose **Check for updates**, then **Restart now** and approve the Linux administrator prompt. Startup automatically applies migration `009` to a staged workspace copy while keeping your previous generation intact until startup succeeds.\n\n### First installation\n\nOn the [Linux beta download page](https://zenetusken.github.io/Aurum-Releases/linux-beta/), choose **DEB** for Ubuntu 24.04+ or Debian 13+, or **RPM** for current Fedora Workstation. Verify the installer checksum on the download page before opening the package. Signed checksums and detached OpenPGP signatures are included with this release.",
+    "published": "2026-12-22",
+    "revision": "1818ca11b3528d98ac3324bde2743e87f0a87804",
+    "schema": "009",
+    "version": "2.1.0-linux-beta.5",
+    "files": {
+      "linux-x64.deb": {
+        "bytes": 194711456,
+        "sha256": "4eb96f9b08f35261538790e130d05389ad6fb6486f7e4010311543856b21ccab"
+      },
+      "linux-x64.rpm": {
+        "bytes": 174708961,
+        "sha256": "f46eca36159518f0ef060605c846a77bdf48e83dd4a991203defe6fa294ec659"
+      }
+    }
+  },
+  {
+    "channel": "linux-beta",
     "notes": "## Aurum Beta 2 for Linux x64\n\nThis update improves RBC Direct Investing statement imports and reconciliation.\n\n- Review annual reports alongside monthly statements. See how pending trades affect year-end values and which differences remain.\n- Compare reported broker charges with estimates from monthly prices. Depositary fees stay separate.\n- Check individual holding costs to the cent. Partial sales now use consistent book costs across realized and unrealized gains.\n- Review the shares and book cost behind ticker changes. Open **Review differences** directly from the sync results.\n\n### Updating from Linux Beta 1\n\nOpen **Aurum Beta \u2192 Settings \u2192 System** and save an encrypted workspace backup. Choose **Check for updates**. Once the download finishes, choose **Restart now** and approve the Linux administrator prompt. Your existing beta workspace stays in place.\n\nStart any unfinished statement import again with the original files. Previously approved imports retain their saved evidence. Check transaction history before importing again. Annual comparisons never create balancing entries.\n\n### First installation\n\nOn the [Linux beta download page](https://zenetusken.github.io/Aurum-Releases/linux-beta/), choose **DEB** for Ubuntu 24.04 or newer or Debian 13 or newer, or **RPM** for current Fedora Workstation. Use the page's file check before opening the package. Signed checksums and detached OpenPGP signatures are included with this release.",
     "published": "2026-12-22",
     "revision": "39f1bc1350b7d692744f5dca1a0dab907b2c88c7",
@@ -15,7 +33,8 @@
         "bytes": 184043065,
         "sha256": "e83769a76c44a23a8044a292dc215842df001a42e246c36c94a811824463d550"
       }
-    }
+    },
+    "supported": false
   },
   {
     "channel": "linux-beta",

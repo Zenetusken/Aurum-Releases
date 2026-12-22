@@ -1,6 +1,24 @@
 [
   {
     "channel": "linux-beta",
+    "notes": "## Aurum Beta 2 for Linux x64\n\nThis update improves RBC Direct Investing statement imports and reconciliation.\n\n- Review annual reports alongside monthly statements. See how pending trades affect year-end values and which differences remain.\n- Compare reported broker charges with estimates from monthly prices. Depositary fees stay separate.\n- Check individual holding costs to the cent. Partial sales now use consistent book costs across realized and unrealized gains.\n- Review the shares and book cost behind ticker changes. Open **Review differences** directly from the sync results.\n\n### Updating from Linux Beta 1\n\nOpen **Aurum Beta \u2192 Settings \u2192 System** and save an encrypted workspace backup. Choose **Check for updates**. Once the download finishes, choose **Restart now** and approve the Linux administrator prompt. Your existing beta workspace stays in place.\n\nStart any unfinished statement import again with the original files. Previously approved imports retain their saved evidence. Check transaction history before importing again. Annual comparisons never create balancing entries.\n\n### First installation\n\nOn the [Linux beta download page](https://zenetusken.github.io/Aurum-Releases/linux-beta/), choose **DEB** for Ubuntu 24.04 or newer or Debian 13 or newer, or **RPM** for current Fedora Workstation. Use the page's file check before opening the package. Signed checksums and detached OpenPGP signatures are included with this release.",
+    "published": "2026-12-22",
+    "revision": "39f1bc1350b7d692744f5dca1a0dab907b2c88c7",
+    "schema": "008",
+    "version": "2.1.0-linux-beta.2",
+    "files": {
+      "linux-x64.deb": {
+        "bytes": 205224892,
+        "sha256": "598901d87f8b346f03eda77cdf1c17b2be1d4c9b42d5d74328823e3e0e054ae8"
+      },
+      "linux-x64.rpm": {
+        "bytes": 184043065,
+        "sha256": "e83769a76c44a23a8044a292dc215842df001a42e246c36c94a811824463d550"
+      }
+    }
+  },
+  {
+    "channel": "linux-beta",
     "notes": "## Aurum Beta for Linux x64\n\nChoose **DEB** for Ubuntu 24.04 or newer or Debian 13 or newer. Choose **RPM** for current Fedora Workstation. Packages require glibc 2.38 or later. Check the file on the [Linux beta page](https://zenetusken.github.io/Aurum-Releases/linux-beta/) before opening it with your desktop\u2019s software installer. Your system may download dependencies and ask for administrator approval.\n\nOpen **Aurum Beta** from Applications, choose **Try a demo** and save your recovery code offline. Analytics and rule-based strategies are included. Only custom Python strategies need Docker.\n\nThis beta keeps its accounts, workspaces and updates separate from stable. It downloads verified Linux beta updates in the background. Quit or choose **Restart now** and approve the system prompt to install. Keep backups in **Settings \u2192 System**.\n\nUse the detached OpenPGP signatures and signed checksums below for independent verification. Keep system protections enabled.",
     "published": "2026-12-22",
     "revision": "627d2f9b3648b82cf69bb91469f348b3f3cf8faa",
@@ -15,6 +33,7 @@
         "bytes": 184029021,
         "sha256": "015a979002bf20a5c9e2bf39a71a5944f8f0c506dd9aec877338b148ad7aeaa4"
       }
-    }
+    },
+    "supported": false
   }
 ]

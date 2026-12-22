@@ -2,14 +2,20 @@
 
 const repo = 'https://github.com/Zenetusken/Aurum-Releases/releases/';
 const element = id => document.getElementById(id);
-const beta = document.documentElement.dataset.channel === 'windows-beta';
+const channel = document.documentElement.dataset.channel || 'stable';
+const beta = channel !== 'stable';
+const linuxBeta = channel === 'linux-beta';
 const windows = 'win32-x64.exe';
-const platforms = beta ? { [windows]: ['Windows · 64-bit'] } : {
+const linux = {
+  'linux-x64.deb': ['Ubuntu / Debian · x64 (.deb)', 'Open the .deb file with your software installer.'],
+  'linux-x64.rpm': ['Fedora Workstation · x64 (.rpm)', 'Open the .rpm file with your software installer.'],
+};
+const platforms = linuxBeta ? linux : beta ? { [windows]: ['Windows · 64-bit'] } : {
   'win32-x64.exe': ['Windows · 64-bit', 'Open the installer and check the publisher before continuing.'],
   'darwin-arm64.dmg': ['macOS · Apple silicon', 'On your Mac, choose About This Mac. Use this installer for an Apple M-series chip.'],
   'darwin-x64.dmg': ['macOS · Intel', 'On your Mac, choose About This Mac. Use this installer for an Intel processor.'],
-  'linux-x64.deb': ['Linux · Ubuntu / Debian (x64)', 'Open the .deb file with your software installer.'],
-  'linux-x64.rpm': ['Linux · Fedora / RPM (x64)', 'Open the .rpm file with your software installer.'],
+  'linux-x64.deb': ['Linux · Ubuntu / Debian (x64)', linux['linux-x64.deb'][1]],
+  'linux-x64.rpm': ['Linux · Fedora / RPM (x64)', linux['linux-x64.rpm'][1]],
 };
 const bytes = file => Math.ceil(file.bytes / 1024 ** 2) + ' MB';
 const asset = (version, platform) => repo + 'download/v' + version + '/Aurum-' + version + '-' + platform;
@@ -19,10 +25,10 @@ function versionEntry(release, index) {
   const { version, files, notes, published } = release;
   if (typeof version !== 'string') throw Error('Missing version');
   if (beta) {
-    const parts = version.split('-beta.');
-    if (release.channel !== 'windows-beta' || parts.length !== 2 || !stable.test(parts[0]) ||
-        !/^[1-9]\d{0,4}$/.test(parts[1]) || Number(parts[1]) > 65535 || Object.keys(files).length !== 1) {
-      throw Error('Invalid Windows beta');
+    const parts = version.split(linuxBeta ? '-linux-beta.' : '-beta.');
+    if (release.channel !== channel || parts.length !== 2 || !stable.test(parts[0]) ||
+        !/^[1-9]\d{0,4}$/.test(parts[1]) || Number(parts[1]) > 65535 || Object.keys(files).length !== Object.keys(platforms).length) {
+      throw Error('Invalid beta');
     }
   } else if (!stable.test(version) || release.channel) throw Error('Invalid stable release');
   const entry = document.createElement('details');
@@ -69,18 +75,32 @@ async function load() {
   const { version, files } = releases[0];
   element('releases').replaceChildren(...entries);
   if (beta) {
-    const file = files[windows];
     element('stable').textContent = 'Public beta  /  v' + version;
-    element('download').href = asset(version, windows);
-    element('download').textContent = 'Download beta · ' + bytes(file) + ' ↓';
-    element('hash').textContent = file.sha256;
     const picker = element('check-file');
+    const result = element('result');
+    const select = element('platform');
+    if (select) {
+      for (const [id, [name]] of Object.entries(platforms)) select.add(new Option(name, id));
+      select.onchange = choose;
+    }
+    function choose() {
+      const id = select ? select.value : windows;
+      const file = files[id];
+      element('download').href = asset(version, id);
+      element('download').textContent = 'Download beta · ' + (select ? id.split('.')[1].toUpperCase() + ' · ' : '') + bytes(file) + ' ↓';
+      element('hash').textContent = file.sha256;
+      picker.accept = '.' + id.split('.')[1];
+      picker.value = '';
+      result.textContent = '';
+    }
+    choose();
     picker.onchange = async () => {
       const selected = picker.files[0];
-      const result = element('result');
+      const file = files[select ? select.value : windows];
       result.textContent = '';
       if (!selected) return;
       picker.disabled = true;
+      if (select) select.disabled = true;
       result.textContent = 'Checking file…';
       try {
         if (selected.size !== file.bytes) throw Error('Unexpected size');
@@ -92,6 +112,7 @@ async function load() {
         result.textContent = 'Unable to verify this file. Do not install it.';
       } finally {
         picker.disabled = false;
+        if (select) select.disabled = false;
       }
     };
     element('status').hidden = true;
@@ -119,7 +140,7 @@ async function load() {
 }
 load().catch(() => {
   element('status').textContent = beta
-    ? 'No approved installer is available for the Windows beta right now.'
+    ? 'No approved installer is available for the ' + (linuxBeta ? 'Linux' : 'Windows') + ' beta right now.'
     : 'No approved installer could be loaded for the stable channel. Please try again later.';
   element('status').hidden = false;
 });

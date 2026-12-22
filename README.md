@@ -4,7 +4,7 @@
 
 Track Canadian and US investments on your computer. Try the demo with simulated prices and sample data. Analytics and PDF import are included. You can install Aurum without a GitHub account, terminal commands or developer tools. Only custom Python strategies require Docker.
 
-**Only the Windows x64 beta is available today.** Mac and Linux installers are still in preparation.
+**Windows x64 is available now.** The [Linux x64 beta](#linux) is awaiting release approval. The [macOS installers](#macos) are still in preparation.
 
 ## Windows x64 beta
 
@@ -31,20 +31,23 @@ Track Canadian and US investments on your computer. Try the demo with simulated 
 
 ## Linux
 
-**No Linux installer has been published yet.** There is no `.deb` or `.rpm` in the Windows beta. The GitHub source archives cannot install Aurum.
+**The Linux x64 beta is signed and awaiting approval for public download.** The [Linux beta page](https://zenetusken.github.io/Aurum-Releases/linux-beta/) shows availability. To get a notification, sign in to GitHub, choose **Watch → Custom → Releases** above and save your preference.
 
-To hear about releases, sign in to GitHub and choose **Watch → Custom → Releases** at the top of this repository. Save your preference, or bookmark this section if you don’t use GitHub.
+Check **Settings → About** for your distribution and processor. These packages require x64 (AMD64 or x86_64) and glibc 2.38 or later. ARM devices aren’t supported.
+
+| Distribution | Package |
+| --- | --- |
+| Ubuntu 24.04 or newer, Debian 13 or newer | `linux-x64.deb` |
+| Current Fedora Workstation | `linux-x64.rpm` |
 
 <details>
-<summary>How to install when a Linux release is available</summary>
+<summary>How to install when the Linux beta is available</summary>
 
-1. Check **About** in your system settings. The planned packages support x64 desktops (AMD64 or x86_64). Linux ARM packages are unavailable.
-2. Open the release that lists Linux support. Under **Assets**, choose the file for your distribution.
-   - **Ubuntu or Debian** — the file ending in `linux-x64.deb`
-   - **Fedora Workstation** — the file ending in `linux-x64.rpm`
-3. In **Downloads**, open the package with your desktop’s software installer. If an archive viewer opens, right-click the file and select **Open With** to choose the installer.
-4. Review the package, select **Install** and approve the system prompt. If installation is blocked, check the file type and keep verification enabled.
-5. Search for **Aurum** in the applications menu and [start with a demo](#start-with-a-demo).
+1. On the Linux beta page, choose your distribution and select **Download beta**. Download only the matching package.
+2. Expand **Check the file before installing** and select the downloaded file. Your browser checks it locally. If the check fails, discard the file.
+3. Open the package in **Downloads** with your desktop’s software installer. If an archive viewer opens, right-click and choose **Open With** to select the installer.
+4. Select **Install** and approve the system prompt. Stay online while the installer retrieves dependencies, including the PDF utility. If installation is blocked, keep security protections enabled.
+5. Open **Aurum Beta** from Applications and [start with a demo](#start-with-a-demo). Linux beta updates and workspaces stay separate from stable releases.
 
 </details>
 

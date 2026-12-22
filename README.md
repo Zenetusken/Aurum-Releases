@@ -4,7 +4,7 @@
 
 Track Canadian and US investments on your computer. Try the demo with simulated prices and sample data. Analytics and PDF import are included. You can install Aurum without a GitHub account, terminal commands or developer tools. Only custom Python strategies require Docker.
 
-**Only the Windows x64 beta is available today.** The [stable downloads page](https://zenetusken.github.io/Aurum-Releases/) will list Windows, macOS and Linux installers once approved.
+**Only the Windows x64 beta is available today.** Mac and Linux installers are still in preparation.
 
 ## Windows x64 beta
 
@@ -17,21 +17,36 @@ Track Canadian and US investments on your computer. Try the demo with simulated 
 
 ## macOS
 
-**Pending release.** Both Mac installers will appear on the [stable downloads page](https://zenetusken.github.io/Aurum-Releases/).
+**No Mac installer has been published yet.** The Windows beta runs on Windows only. To hear about releases, sign in to GitHub and choose **Watch → Custom → Releases** at the top of this repository. Save your preference, or bookmark this section if you don’t use GitHub.
 
-1. Open **Apple menu → About This Mac**. If **Chip** shows an Apple M-series chip, choose **macOS · Apple silicon** (`arm64`). If **Processor** shows Intel, choose **macOS · Intel** (`x64`). [Identify your Mac](https://support.apple.com/en-us/116943)
-2. Confirm the matching option under **Choose your computer** and select **Download Aurum**. Open the `.dmg` from **Downloads** and drag **Aurum** into **Applications**. The `.zip` is for updates.
-3. Once the copy finishes, eject the disk image in Finder. Open **Applications → Aurum** and [start with a demo](#start-with-a-demo). If macOS cannot verify the developer, stop and keep security protections enabled.
+<details>
+<summary>How to install when a Mac release is available</summary>
+
+1. Open **Apple menu → About This Mac**. Look for **Chip** (Apple silicon) or **Processor** (Intel). [Identify your Mac](https://support.apple.com/en-us/116943)
+2. Open the release that lists macOS support. Under **Assets**, choose the file ending in `darwin-arm64.dmg` for Apple silicon or `darwin-x64.dmg` for Intel. The `.zip` is for updates.
+3. Open the disk image and drag **Aurum** into **Applications**. Once the copy finishes, eject the image in Finder and open **Applications → Aurum**. If macOS cannot verify the developer, stop and keep security protections enabled.
+4. Follow [Start with a demo](#start-with-a-demo).
+
+</details>
 
 ## Linux
 
-**Pending release.** The planned packages support x64 desktops (AMD64 or x86_64). Linux ARM packages are unavailable.
+**No Linux installer has been published yet.** There is no `.deb` or `.rpm` in the Windows beta. The GitHub source archives cannot install Aurum.
 
-1. Check your distribution under **About** in system settings. Once available, select your system under **Choose your computer** on the [stable downloads page](https://zenetusken.github.io/Aurum-Releases/).
-   - Ubuntu or Debian — **Linux · Ubuntu / Debian (x64)**, `.deb`
-   - Fedora Workstation — **Linux · Fedora / RPM (x64)**, `.rpm`
-2. Select **Download Aurum**. Open the package in **Downloads** with your desktop’s software installer. If an archive viewer opens, right-click the file and select **Open With** to choose the installer.
-3. Review the package, select **Install** and approve the system prompt. Search for **Aurum** in the applications menu and [start with a demo](#start-with-a-demo). If installation is blocked, check the file type and keep verification enabled.
+To hear about releases, sign in to GitHub and choose **Watch → Custom → Releases** at the top of this repository. Save your preference, or bookmark this section if you don’t use GitHub.
+
+<details>
+<summary>How to install when a Linux release is available</summary>
+
+1. Check **About** in your system settings. The planned packages support x64 desktops (AMD64 or x86_64). Linux ARM packages are unavailable.
+2. Open the release that lists Linux support. Under **Assets**, choose the file for your distribution.
+   - **Ubuntu or Debian** — the file ending in `linux-x64.deb`
+   - **Fedora Workstation** — the file ending in `linux-x64.rpm`
+3. In **Downloads**, open the package with your desktop’s software installer. If an archive viewer opens, right-click the file and select **Open With** to choose the installer.
+4. Review the package, select **Install** and approve the system prompt. If installation is blocked, check the file type and keep verification enabled.
+5. Search for **Aurum** in the applications menu and [start with a demo](#start-with-a-demo).
+
+</details>
 
 ## Start with a demo
 

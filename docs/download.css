@@ -1,0 +1,58 @@
+:root {
+  color-scheme: dark;
+  --gold: #e9c582;
+  --ink: #f6f4ed;
+  --muted: #b9bec5;
+  --rule: #33383e;
+  --surface: #171b20;
+  background: #0d1014;
+  color: var(--ink);
+  font: 16px/1.6 system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: radial-gradient(ellipse 55% 34% at 5% 0, #27231c, transparent) }
+header, footer, main { width: min(1190px, 90%); margin: auto }
+header, nav, footer, .brand, .primary { display: flex; align-items: center; gap: 1.5rem }
+header, footer { justify-content: space-between; padding: 1.65rem 0; font-size: .94rem }
+footer, #history, #setup { border-top: 1px solid var(--rule) }
+.brand { color: var(--ink); font-weight: 690; letter-spacing: -.04em; font-size: 1.4rem; gap: .55rem }
+a { text-decoration: none; color: var(--gold) }
+a:hover, summary:hover { text-decoration: underline }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px }
+p, li, footer, figcaption { color: var(--muted) }
+.intro { display: grid; grid-template-columns: 2fr 3fr; gap: 5%; align-items: center; padding: 4rem 0 5.5rem }
+h1, h2, h3 { line-height: 1.1; letter-spacing: -.05em; margin: 0; color: var(--ink) }
+h1 { font-size: clamp(2.35rem, 4vw, 3.35rem) }
+h2 { font-size: 2.05rem; margin: 0 0 1.5rem }
+h3 { font-size: 1.18rem; margin-bottom: .7rem; letter-spacing: -.02em }
+.tag { margin-top: 0; text-transform: uppercase; color: var(--gold); font-size: .79rem; font-weight: 680; letter-spacing: .1em }
+.lead { font-size: 1.07rem; max-width: 43ch; margin-bottom: 1.85rem }
+label, .hint, figcaption, .intro details { font-size: .87rem }
+select, .primary { padding: .9rem; font: inherit; width: 100%; border-radius: .65rem; margin-top: .5rem }
+select { background: var(--surface); border: 1px solid #65696f; color: var(--ink) }
+.primary { color: #221c11; background: var(--gold); justify-content: center; font-weight: 660 }
+.primary:hover { background: #f7d79a; text-decoration: none }
+figure { margin: 0; min-width: 0 }
+figure img { width: 100%; border: 1px solid var(--rule); border-radius: .7rem; box-shadow: 0 32px 64px #0006 }
+figcaption { text-align: center; margin-top: .6rem }
+#setup, #history { padding: 3.5rem 0 }
+ol { display: grid; grid-template-columns: repeat(3,1fr); gap: 2.5rem; list-style: none; padding: 0; margin-bottom: 2.2rem; counter-reset: step }
+li::before { counter-increment: step; content: '0' counter(step); font: 500 1rem monospace; color: var(--gold); display: block; margin: 0 0 1rem }
+summary { cursor: pointer; color: var(--gold); padding: .75rem 0; font-weight: 540 }
+details p { max-width: 74ch; margin-top: 0 }
+code { overflow-wrap: anywhere }
+#history details { padding: .3rem 0; border-bottom: 1px solid var(--rule) }
+.notes { white-space: pre-line }
+.files { display: flex; flex-wrap: wrap; gap: .75rem 1rem; margin-bottom: .85rem }
+.files a { padding: .6rem .8rem; background: var(--surface); border: 1px solid var(--rule); border-radius: .5rem; font-size: .9rem }
+@media(max-width:850px) {
+  .intro, ol { grid-template-columns: 1fr; gap: 2rem }
+  .intro { padding: 2rem 0 3rem }
+  #installer { max-width: 30rem }
+  header, nav, footer { flex-wrap: wrap; gap: .75rem; font-size: .86rem }
+}
+.warning { border-left: 3px solid var(--gold); padding: .65rem 1rem; color: var(--ink); background: #261f16; font-size: .91rem }
+.warning strong, #result { color: var(--gold) }
+#check-file { width: 100%; max-width: 100%; color: var(--ink) }
+#check-file::file-selector-button { background: var(--surface); border: 1px solid var(--rule); color: var(--gold); padding: .65rem; margin-right: .65rem; border-radius: .5rem; cursor: pointer }
+.intro > section { min-width: 0 }

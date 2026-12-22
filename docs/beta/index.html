@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-channel="windows-beta">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Test Aurum Beta on Windows x64 with its own workspaces, guided setup and verified updates.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Aurum Beta for Windows</title>
+  <link rel="icon" href="../icon.png">
+  <link rel="stylesheet" href="../download.css">
+  <script defer src="../download.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../"><img alt="" width="36" height="36" src="../icon.png"> Aurum</a>
+    <nav><a href="../">Stable releases</a><a href="#setup">Setup guide</a><a href="#history">Version history</a></nav>
+  </header>
+  <main>
+    <div class="intro">
+      <section>
+        <p class="tag" id="stable">Public beta</p>
+        <h1>Aurum Beta<br>for Windows</h1>
+        <p class="lead">Test the full desktop app on Windows x64. Beta has its own shortcut, accounts and data. Start with a demo or sample statements.</p>
+        <p class="warning"><strong>No verified Windows publisher.</strong> Windows may warn or block installation and updates. Keep security protections enabled. If blocked, wait for a signed build.</p>
+        <div id="installer" hidden>
+          <a class="primary" id="download">Download beta</a>
+          <details>
+            <summary>Check the file before installing</summary>
+            <p>Choose the downloaded installer. Your browser compares its SHA-256 checksum with this release. The file stays on your device. A match confirms the file contents. Windows still cannot verify the publisher.</p>
+            <input id="check-file" type="file" accept=".exe" aria-label="Choose downloaded installer">
+            <p role="status" id="result"></p>
+            <code id="hash"></code>
+            <p>For independent verification, use the OpenPGP signature in version history and the key fingerprint provided by the maintainer.</p>
+          </details>
+        </div>
+        <p role="status" id="status">Checking for an approved beta…</p>
+        <noscript>Enable JavaScript to see approved releases.</noscript>
+      </section>
+      <figure>
+        <img src="../portfolio.png" alt="Aurum portfolio ledger showing sample transactions">
+        <figcaption>Portfolio ledger &nbsp; / &nbsp; Simulated data</figcaption>
+      </figure>
+    </div>
+    <section id="setup">
+      <h2>Start testing</h2>
+      <ol>
+        <li><h3>Install Aurum Beta</h3>Check the downloaded file, then open it and follow the setup wizard. Analytics and PDF import are included. Only custom Python strategies need Docker.</li>
+        <li><h3>Try a demo</h3>Launch Aurum Beta from Start. Create an account and save your recovery code offline. Use sample data while testing. Your stable workspace stays separate.</li>
+        <li><h3>Get the next build</h3>Beta checks for verified updates at launch and daily. They install when you quit. Use Settings → System to check now, restart or export a backup.</li>
+      </ol>
+      <details><summary>How do I leave the beta?</summary><p>Save an encrypted backup in Settings → System. Uninstall Aurum Beta from Windows Settings → Apps. Install the signed stable app separately when available. Only restore compatible backups. Keep the originals until you’ve verified the copy.</p></details>
+    </section>
+    <section id="history">
+      <h2>Beta version history</h2>
+      <p>New testers should install the latest beta. Earlier installers can’t open workspaces upgraded by newer versions.</p>
+      <div id="releases"></div>
+    </section>
+  </main>
+  <footer>Aurum Beta <a href="https://github.com/Zenetusken/Aurum-Releases/releases">All releases on GitHub ↗</a></footer>
+</body>
+</html>

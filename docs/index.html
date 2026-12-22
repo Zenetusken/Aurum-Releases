@@ -1,12 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Aurum Desktop</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Download Aurum Desktop for Windows, macOS and Linux. Track your portfolio and explore strategies on your own computer.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Download Aurum Desktop</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="download.css">
+  <script defer src="download.js"></script>
 </head>
 <body>
-    <h1>Aurum Desktop</h1>
-    <p>Official downloads coming soon.</p>
-    <p>Available for Windows, macOS and Linux.</p>
+  <header>
+    <a class="brand" href="./"><img alt="" width="36" height="36" src="icon.png"> Aurum</a>
+    <nav><a href="beta/">Windows beta</a><a href="#setup">Setup guide</a><a href="#history">Version history</a></nav>
+  </header>
+  <main>
+    <div class="intro">
+      <section>
+        <p class="tag" id="stable">Desktop</p>
+        <h1>Your portfolio.<br>On your computer.</h1>
+        <p class="lead">Track CAD and USD investments, reconcile statements and try strategies with simulated prices. Your ledger stays on this device.</p>
+        <div id="installer" hidden>
+          <label for="platform">Choose your computer</label>
+          <select id="platform"></select>
+          <a class="primary" id="download">Download Aurum</a>
+          <p class="hint" id="hint"></p>
+          <details><summary>Verify your download</summary>
+            <p>Match the file’s SHA-256 fingerprint with the signed checksums in <a href="#history">Version history</a>.</p>
+            <code id="hash"></code>
+          </details>
+        </div>
+        <p role="status" id="status">Checking for an approved release…</p>
+        <noscript>Enable JavaScript to select an installer or visit <a href="https://github.com/Zenetusken/Aurum-Releases/releases">GitHub Releases</a>.</noscript>
+      </section>
+      <figure>
+        <img src="portfolio.png" alt="Aurum showing a sample investment ledger with CAD and USD balances">
+        <figcaption>Portfolio ledger &nbsp; / &nbsp; Simulated data</figcaption>
+      </figure>
+    </div>
+    <section id="setup">
+      <h2>Get started</h2>
+      <ol>
+        <li><h3>Install Aurum</h3>Open the downloaded file. On Mac, drag Aurum to Applications. On Linux, use your software installer. Launch Aurum from your apps.</li>
+        <li><h3>Choose a workspace</h3>Track your portfolio or try the demo. Each has separate accounts and data. You can also import a local Docker installation or a verified backup.</li>
+        <li><h3>Protect your account</h3>Create a password and save your single-use recovery code offline. If you enable two-factor authentication, save its separate backup codes too.</li>
+      </ol>
+      <details><summary>What do I need to install?</summary>
+        <p>The app includes analytics and PDF import. Docker is optional for running custom Python strategies. Follow Settings → System to prepare the worker. Live quotes and updates need internet access.</p>
+      </details>
+      <details><summary>How do I move an existing portfolio?</summary>
+        <p>Choose “Import an existing installation or backup” on the welcome screen. Select the original workspace type. Use a running local Aurum container, an encrypted Aurum backup, or an aurum.db snapshot with SHA256SUMS and its original .env file. Sign in with your existing password. Check the copy before retiring the old installation, then generate a new recovery code in Settings → System.</p>
+      </details>
+      <details><summary>How do updates work?</summary>
+        <p>Aurum checks signed stable releases on launch and daily. Updates download in the background and install when you quit for the next launch. Your system may ask for approval. To install sooner, use Restart now in Settings → System.</p>
+      </details>
+    </section>
+    <section id="history">
+      <h2>Version history</h2>
+      <p>Use the latest stable release for a new installation. Older supported installers are for recovery. An older app cannot open a workspace already upgraded by a newer version.</p>
+      <div id="releases"></div>
+    </section>
+  </main>
+  <footer>Aurum Desktop <a href="https://github.com/Zenetusken/Aurum-Releases/releases">All releases on GitHub ↗</a></footer>
 </body>
 </html>

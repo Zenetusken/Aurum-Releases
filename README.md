@@ -1,10 +1,12 @@
-# Aurum Beta for Windows
+# Aurum desktop
 
-[**Download for Windows x64**](https://zenetusken.github.io/Aurum-Releases/beta/) · [Version history](https://zenetusken.github.io/Aurum-Releases/beta/#history) · [Release files](https://github.com/Zenetusken/Aurum-Releases/releases)
+[**Download the Windows x64 beta**](https://zenetusken.github.io/Aurum-Releases/beta/) · [macOS](#macos) · [Linux](#linux) · [First launch](#start-with-a-demo) · [Release history](https://github.com/Zenetusken/Aurum-Releases/releases)
 
-Track Canadian and US investments on your computer. Try the demo with simulated prices and sample data. No GitHub account, terminal commands or developer tools are required.
+Track Canadian and US investments on your computer. Try the demo with simulated prices and sample data. Analytics and PDF import are included. You can install Aurum without a GitHub account, terminal commands or developer tools. Only custom Python strategies require Docker.
 
-## Install the beta
+**Only the Windows x64 beta is available today.** The [stable downloads page](https://zenetusken.github.io/Aurum-Releases/) will list Windows, macOS and Linux installers once approved.
+
+## Windows x64 beta
 
 > [!IMPORTANT]
 > This beta has no verified Windows publisher. Windows may warn or block installation or updates. Keep protections enabled. If blocked, wait for a publisher-signed build.
@@ -13,11 +15,27 @@ Track Canadian and US investments on your computer. Try the demo with simulated 
 2. Expand **Check the file before installing** on that page. Select the downloaded `.exe`. Your browser checks it locally. If the check fails, discard the file.
 3. Once the file matches, open it and choose **Install**, then **Finish**. Find **Aurum Beta** in the Windows Start menu.
 
-Analytics and PDF import are included. Only custom Python strategies require Docker. [Stable installers](https://zenetusken.github.io/Aurum-Releases/) for Windows, macOS and Linux are still pending.
+## macOS
+
+**Pending release.** Both Mac installers will appear on the [stable downloads page](https://zenetusken.github.io/Aurum-Releases/).
+
+1. Open **Apple menu → About This Mac**. If **Chip** shows an Apple M-series chip, choose **macOS · Apple silicon** (`arm64`). If **Processor** shows Intel, choose **macOS · Intel** (`x64`). [Identify your Mac](https://support.apple.com/en-us/116943)
+2. Confirm the matching option under **Choose your computer** and select **Download Aurum**. Open the `.dmg` from **Downloads** and drag **Aurum** into **Applications**. The `.zip` is for updates.
+3. Once the copy finishes, eject the disk image in Finder. Open **Applications → Aurum** and [start with a demo](#start-with-a-demo). If macOS cannot verify the developer, stop and keep security protections enabled.
+
+## Linux
+
+**Pending release.** The planned packages support x64 desktops (AMD64 or x86_64). Linux ARM packages are unavailable.
+
+1. Check your distribution under **About** in system settings. Once available, select your system under **Choose your computer** on the [stable downloads page](https://zenetusken.github.io/Aurum-Releases/).
+   - Ubuntu or Debian — **Linux · Ubuntu / Debian (x64)**, `.deb`
+   - Fedora Workstation — **Linux · Fedora / RPM (x64)**, `.rpm`
+2. Select **Download Aurum**. Open the package in **Downloads** with your desktop’s software installer. If an archive viewer opens, right-click the file and select **Open With** to choose the installer.
+3. Review the package, select **Install** and approve the system prompt. Search for **Aurum** in the applications menu and [start with a demo](#start-with-a-demo). If installation is blocked, check the file type and keep verification enabled.
 
 ## Start with a demo
 
-1. Select **Try a demo**. The first launch can take a minute. If prompted for a separate workspace passphrase, save it offline. It cannot be reset.
+1. On **Choose your workspace**, select **Try a demo**. The first launch can take a minute. If prompted for a separate workspace passphrase, save it offline. It cannot be reset.
 2. Enter your name, email and a strong password of at least 12 characters. Confirm your password, review and accept the terms and privacy policy, then select **Create Account**.
 3. Save your one-time recovery code offline and select **I’ve saved my code**. If you enable two-factor authentication, save its backup codes separately. Choose **Continue to workspace**.
 4. Confirm your name and currency display. Choose **Save & skip tour** to open Command Center immediately, or **Continue** to try the guided example.
@@ -30,11 +48,11 @@ Analytics and PDF import are included. Only custom Python strategies require Doc
 - **Switch workspaces.** Go to **Settings → System → Switch or restore a workspace**. Choose **Track my portfolio** for live data. Live and demo have separate local accounts. Beta data stays separate from the stable app.
 - **Reset a password.** Select **Forgot password?** in the right workspace. Use your email and recovery code, then save the new code.
 - **Back up your work.** In **Settings → System**, set a backup passphrase and select **Save encrypted backup**. Save the `.aurum` file and passphrase separately. To restore, choose **Import an existing installation or backup** on the welcome screen. Back up the destination first. A restore replaces its contents.
-- **Get updates.** Aurum checks at launch and daily while running. Verified beta updates download automatically. Quit and reopen the app, or choose **Restart now** in **Settings → System** when ready. If background mode is on, quit from the tray.
+- **Get updates.** Aurum checks at launch and daily while running. Verified updates download automatically for your release channel. Quit and reopen the app, or choose **Restart now** in **Settings → System** when ready. If background mode is on, quit from the tray. Linux may request administrator approval.
 
 ## Verify a release
 
-Use the Windows `.exe` for setup. GitHub’s source archives contain the files in this distribution repository. The [release files](https://github.com/Zenetusken/Aurum-Releases/releases) include a detached OpenPGP signature, signed checksums, build information and a software inventory.
+Choose the installer for your operating system. GitHub’s source archives contain the files in this distribution repository. The [release files](https://github.com/Zenetusken/Aurum-Releases/releases) include a detached OpenPGP signature, signed checksums, build information and a software inventory.
 
 The OpenPGP fingerprint is `D3E3 3345 F5E9 FED4 85E3 1280 5DED C7FE EB3E EAD8`. Confirm it independently with the maintainer before trusting the key. OpenPGP verification is separate from Windows publisher verification.
 

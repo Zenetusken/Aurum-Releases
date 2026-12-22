@@ -27,7 +27,9 @@
           <a class="primary" id="download">Download Aurum</a>
           <p class="hint" id="hint"></p>
           <details><summary>Verify your download</summary>
-            <p>Match the file’s SHA-256 fingerprint with the signed checksums in <a href="#history">Version history</a>.</p>
+            <p>Choose the downloaded file to verify its SHA-256 checksum locally on this device, or match the fingerprint with the signed checksums in <a href="#history">Version history</a>.</p>
+            <input id="check-file" type="file" aria-label="Choose downloaded installer">
+            <p role="status" id="result"></p>
             <code id="hash"></code>
           </details>
         </div>
@@ -37,7 +39,7 @@
           <p class="hint">Choose a beta for your computer and try the demo with sample data. Windows may block the beta because it has no verified publisher.</p>
           <p role="status" id="status" hidden></p>
           <div class="files">
-            <a href="https://github.com/Zenetusken/Aurum-Releases#macos">macOS setup guide ↗</a>
+            <a href="#macos">macOS setup guide ↓</a>
           </div>
         </div>
         <noscript>Enable JavaScript to select an installer or visit <a href="https://github.com/Zenetusken/Aurum-Releases/releases">GitHub Releases</a>.</noscript>
@@ -54,6 +56,9 @@
         <li><h3>Choose a workspace</h3>Track your portfolio or try the demo. Each has separate accounts and data. You can also import a local Docker installation or a verified backup.</li>
         <li><h3>Protect your account</h3>Create a password and save your single-use recovery code offline. If you enable two-factor authentication, save its separate backup codes too.</li>
       </ol>
+      <details id="macos"><summary>Installing on macOS</summary>
+        <p>Notarized Apple silicon (<code>arm64</code>) and Intel (<code>x64</code>) <code>.dmg</code> installers ship with the stable release. Open <strong>Apple menu → About This Mac</strong> to check your chip, drag <strong>Aurum</strong> into <strong>Applications</strong>, and keep it in Applications so automatic updates work.</p>
+      </details>
       <details><summary>What do I need to install?</summary>
         <p>The app includes analytics and PDF import. Docker is optional for running custom Python strategies. Follow Settings → System to prepare the worker. Live quotes and updates need internet access.</p>
       </details>

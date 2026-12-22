@@ -55,8 +55,15 @@ function versionEntry(release, index) {
 
 async function load() {
   const response = await fetch('releases.json', { cache: 'no-cache', redirect: 'error' });
-  if (!response.ok) throw Error('Unavailable');
-  const releases = await response.json();
+  // A beta can be published before the first stable catalog exists.
+  const beforeStable = !beta && response.status === 404;
+  if (!response.ok && !beforeStable) throw Error('Unavailable');
+  const releases = beforeStable ? [] : await response.json();
+  if (!beta && Array.isArray(releases) && !releases.length) {
+    element('status').textContent = 'Stable installers for Windows, macOS and Linux are pending.';
+    element('status').hidden = false;
+    return;
+  }
   if (!Array.isArray(releases) || !releases.length) throw Error('No release');
   const entries = releases.map(versionEntry);
   const { version, files } = releases[0];
@@ -106,9 +113,13 @@ async function load() {
   select.onchange = pick;
   pick();
   element('stable').textContent = 'Latest stable  /  v' + version;
-  element('status').hidden = true;
+  element('availability').hidden = true;
+  element('stable-history').hidden = false;
   element('installer').hidden = false;
 }
 load().catch(() => {
-  element('status').textContent = 'No approved installer is available here right now. Please check back later.';
+  element('status').textContent = beta
+    ? 'No approved installer is available for the Windows beta right now.'
+    : 'No approved installer could be loaded for the stable channel. Please try again later.';
+  element('status').hidden = false;
 });

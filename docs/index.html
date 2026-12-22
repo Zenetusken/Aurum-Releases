@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Download Aurum Desktop for Windows, macOS and Linux. Track your portfolio and explore strategies on your own computer.">
+  <meta name="description" content="Find available Aurum desktop installers, the Windows beta and setup guides for macOS and Linux.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Download Aurum Desktop</title>
   <link rel="icon" href="icon.png">
@@ -18,7 +18,7 @@
   <main>
     <div class="intro">
       <section>
-        <p class="tag" id="stable">Desktop</p>
+        <p class="tag" id="stable">Aurum Desktop</p>
         <h1>Your portfolio.<br>On your computer.</h1>
         <p class="lead">Track CAD and USD investments, reconcile statements and try strategies with simulated prices. Your ledger stays on this device.</p>
         <div id="installer" hidden>
@@ -31,7 +31,15 @@
             <code id="hash"></code>
           </details>
         </div>
-        <p role="status" id="status">Checking for an approved release…</p>
+        <div id="availability">
+          <a class="primary" id="beta-link" href="beta/">Get the Windows x64 beta →</a>
+          <p class="hint">Try the demo with sample data. Windows may warn or block setup because the beta has no verified publisher.</p>
+          <p role="status" id="status" hidden></p>
+          <div class="files">
+            <a href="https://github.com/Zenetusken/Aurum-Releases#macos">macOS setup guide ↗</a>
+            <a href="https://github.com/Zenetusken/Aurum-Releases#linux">Linux setup guide ↗</a>
+          </div>
+        </div>
         <noscript>Enable JavaScript to select an installer or visit <a href="https://github.com/Zenetusken/Aurum-Releases/releases">GitHub Releases</a>.</noscript>
       </section>
       <figure>
@@ -42,7 +50,7 @@
     <section id="setup">
       <h2>Get started</h2>
       <ol>
-        <li><h3>Install Aurum</h3>Open the downloaded file. On Mac, drag Aurum to Applications. On Linux, use your software installer. Launch Aurum from your apps.</li>
+        <li><h3>Install Aurum</h3>Check the file before opening it. On Windows, follow the setup wizard. On Mac, drag Aurum to Applications. On Linux, use your software installer.</li>
         <li><h3>Choose a workspace</h3>Track your portfolio or try the demo. Each has separate accounts and data. You can also import a local Docker installation or a verified backup.</li>
         <li><h3>Protect your account</h3>Create a password and save your single-use recovery code offline. If you enable two-factor authentication, save its separate backup codes too.</li>
       </ol>
@@ -53,13 +61,15 @@
         <p>Choose “Import an existing installation or backup” on the welcome screen. Select the original workspace type. Use a running local Aurum container, an encrypted Aurum backup, or an aurum.db snapshot with SHA256SUMS and its original .env file. Sign in with your existing password. Check the copy before retiring the old installation, then generate a new recovery code in Settings → System.</p>
       </details>
       <details><summary>How do updates work?</summary>
-        <p>Aurum checks signed stable releases on launch and daily. Updates download in the background and install when you quit for the next launch. Your system may ask for approval. To install sooner, use Restart now in Settings → System.</p>
+        <p>Aurum checks for updates on launch and daily. Beta and stable have separate updates. Verified downloads install when you quit. Your system may ask for approval. To install sooner, use Restart now in Settings → System.</p>
       </details>
     </section>
     <section id="history">
       <h2>Version history</h2>
-      <p>Use the latest stable release for a new installation. Older supported installers are for recovery. An older app cannot open a workspace already upgraded by a newer version.</p>
-      <div id="releases"></div>
+      <p id="stable-history" hidden>Use the latest stable release for a new installation. Older supported installers are for recovery. An older app cannot open a workspace already upgraded by a newer version.</p>
+      <div id="releases">
+        <p><a href="beta/#history">Windows beta version history →</a> View release notes, file sizes and checksums.</p>
+      </div>
     </section>
   </main>
   <footer>Aurum Desktop <a href="https://github.com/Zenetusken/Aurum-Releases/releases">All releases on GitHub ↗</a></footer>

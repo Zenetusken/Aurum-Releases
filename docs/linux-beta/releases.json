@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "channel": "linux-beta",
+    "notes": "## Aurum Beta for Linux x64\n\nChoose **DEB** for Ubuntu 24.04 or newer or Debian 13 or newer. Choose **RPM** for current Fedora Workstation. Packages require glibc 2.38 or later. Check the file on the [Linux beta page](https://zenetusken.github.io/Aurum-Releases/linux-beta/) before opening it with your desktop\u2019s software installer. Your system may download dependencies and ask for administrator approval.\n\nOpen **Aurum Beta** from Applications, choose **Try a demo** and save your recovery code offline. Analytics and rule-based strategies are included. Only custom Python strategies need Docker.\n\nThis beta keeps its accounts, workspaces and updates separate from stable. It downloads verified Linux beta updates in the background. Quit or choose **Restart now** and approve the system prompt to install. Keep backups in **Settings \u2192 System**.\n\nUse the detached OpenPGP signatures and signed checksums below for independent verification. Keep system protections enabled.",
+    "published": "2026-12-22",
+    "revision": "627d2f9b3648b82cf69bb91469f348b3f3cf8faa",
+    "schema": "008",
+    "version": "2.1.0-linux-beta.1",
+    "files": {
+      "linux-x64.deb": {
+        "bytes": 205160792,
+        "sha256": "1a12d6fb8b6df2beb110ae4e7fda7128104725a7dccda4e105646d6bbf7b1b90"
+      },
+      "linux-x64.rpm": {
+        "bytes": 184029021,
+        "sha256": "015a979002bf20a5c9e2bf39a71a5944f8f0c506dd9aec877338b148ad7aeaa4"
+      }
+    }
+  }
+]

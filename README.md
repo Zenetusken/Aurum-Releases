@@ -1,10 +1,10 @@
 # Aurum desktop
 
-[**Download the Windows x64 beta**](https://zenetusken.github.io/Aurum-Releases/beta/) · [macOS](#macos) · [Linux](#linux) · [First launch](#start-with-a-demo) · [Release history](https://github.com/Zenetusken/Aurum-Releases/releases)
+[**Download the Windows x64 beta**](https://zenetusken.github.io/Aurum-Releases/beta/) · [**Download the Linux x64 beta**](https://zenetusken.github.io/Aurum-Releases/linux-beta/) · [macOS](#macos) · [First launch](#start-with-a-demo) · [Release history](https://github.com/Zenetusken/Aurum-Releases/releases)
 
 Track Canadian and US investments on your computer. Try the demo with simulated prices and sample data. Analytics and PDF import are included. You can install Aurum without a GitHub account, terminal commands or developer tools. Only custom Python strategies require Docker.
 
-**Windows x64 is available now.** The [Linux x64 beta](#linux) is awaiting release approval. The [macOS installers](#macos) are still in preparation.
+Follow the setup guide for [Windows](#windows-x64-beta) or [Linux](#linux). The [macOS installers](#macos) are still in preparation.
 
 ## Windows x64 beta
 
@@ -17,7 +17,7 @@ Track Canadian and US investments on your computer. Try the demo with simulated 
 
 ## macOS
 
-**No Mac installer has been published yet.** The Windows beta runs on Windows only. To hear about releases, sign in to GitHub and choose **Watch → Custom → Releases** at the top of this repository. Save your preference, or bookmark this section if you don’t use GitHub.
+**No Mac installer has been published yet.** To hear about releases, sign in to GitHub and choose **Watch → Custom → Releases** at the top of this repository. Save your preference, or bookmark this section if you don’t use GitHub.
 
 <details>
 <summary>How to install when a Mac release is available</summary>
@@ -31,25 +31,20 @@ Track Canadian and US investments on your computer. Try the demo with simulated 
 
 ## Linux
 
-**The Linux x64 beta is signed and awaiting approval for public download.** The [Linux beta page](https://zenetusken.github.io/Aurum-Releases/linux-beta/) shows availability. To get a notification, sign in to GitHub, choose **Watch → Custom → Releases** above and save your preference.
+[**Download the Linux x64 beta**](https://zenetusken.github.io/Aurum-Releases/linux-beta/) · [Linux version history](https://zenetusken.github.io/Aurum-Releases/linux-beta/#history)
 
-Check **Settings → About** for your distribution and processor. These packages require x64 (AMD64 or x86_64) and glibc 2.38 or later. ARM devices aren’t supported.
+Check **Settings → About** for your distribution and processor. The packages require x64 (AMD64 or x86_64) and glibc 2.38 or later. ARM devices aren’t supported.
 
-| Distribution | Package |
+| Distribution | Choose on the download page |
 | --- | --- |
-| Ubuntu 24.04 or newer, Debian 13 or newer | `linux-x64.deb` |
-| Current Fedora Workstation | `linux-x64.rpm` |
+| Ubuntu 24.04 or newer, Debian 13 or newer | Ubuntu / Debian (`.deb`) |
+| Current Fedora Workstation | Fedora Workstation (`.rpm`) |
 
-<details>
-<summary>How to install when the Linux beta is available</summary>
-
-1. On the Linux beta page, choose your distribution and select **Download beta**. Download only the matching package.
-2. Expand **Check the file before installing** and select the downloaded file. Your browser checks it locally. If the check fails, discard the file.
-3. Open the package in **Downloads** with your desktop’s software installer. If an archive viewer opens, right-click and choose **Open With** to select the installer.
+1. On the [Linux beta page](https://zenetusken.github.io/Aurum-Releases/linux-beta/), choose your distribution and select **Download beta**. Download only the matching package.
+2. Expand **Check the file before installing** and select your download. Your browser checks it locally. If the check fails, discard the file.
+3. In **Downloads**, open the package with your desktop’s software installer. If an archive viewer opens, right-click the file and select **Open With** to choose the installer.
 4. Select **Install** and approve the system prompt. Stay online while the installer retrieves dependencies, including the PDF utility. If installation is blocked, keep security protections enabled.
 5. Open **Aurum Beta** from Applications and [start with a demo](#start-with-a-demo). Linux beta updates and workspaces stay separate from stable releases.
-
-</details>
 
 ## Start with a demo
 
@@ -79,4 +74,5 @@ The OpenPGP fingerprint is `D3E3 3345 F5E9 FED4 85E3 1280 5DED C7FE EB3E EAD8`. 
 TradingView Lightweight Charts™<br>
 Copyright (с) 2025 TradingView, Inc. [www.tradingview.com](https://www.tradingview.com/)
 
-[Third-party notices and Poppler source for v2.1.0-beta.3](third-party/v2.1.0-beta.3/)
+- [Linux beta v2.1.0-linux-beta.1 notices and Readline source](third-party/v2.1.0-linux-beta.1/)
+- [Windows beta v2.1.0-beta.3 notices and Poppler source](third-party/v2.1.0-beta.3/)

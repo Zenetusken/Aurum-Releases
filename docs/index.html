@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Find available Aurum desktop installers, the Windows beta and setup guides for macOS and Linux.">
+  <meta name="description" content="Find available Aurum desktop installers, the Windows and Linux betas and the setup guide for macOS.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Download Aurum Desktop</title>
   <link rel="icon" href="icon.png">
@@ -13,7 +13,7 @@
 <body>
   <header>
     <a class="brand" href="./"><img alt="" width="36" height="36" src="icon.png"> Aurum</a>
-    <nav><a href="beta/">Windows beta</a><a href="#setup">Setup guide</a><a href="#history">Version history</a></nav>
+    <nav><a href="beta/">Windows beta</a><a href="linux-beta/">Linux beta</a><a href="#setup">Setup guide</a><a href="#history">Version history</a></nav>
   </header>
   <main>
     <div class="intro">
@@ -33,11 +33,11 @@
         </div>
         <div id="availability">
           <a class="primary" id="beta-link" href="beta/">Get the Windows x64 beta →</a>
-          <p class="hint">Try the demo with sample data. Windows may warn or block setup because the beta has no verified publisher.</p>
+          <a class="primary" href="linux-beta/">Linux x64 beta →</a>
+          <p class="hint">Choose a beta for your computer and try the demo with sample data. Windows may block the beta because it has no verified publisher.</p>
           <p role="status" id="status" hidden></p>
           <div class="files">
             <a href="https://github.com/Zenetusken/Aurum-Releases#macos">macOS setup guide ↗</a>
-            <a href="https://github.com/Zenetusken/Aurum-Releases#linux">Linux setup guide ↗</a>
           </div>
         </div>
         <noscript>Enable JavaScript to select an installer or visit <a href="https://github.com/Zenetusken/Aurum-Releases/releases">GitHub Releases</a>.</noscript>
@@ -68,7 +68,7 @@
       <h2>Version history</h2>
       <p id="stable-history" hidden>Use the latest stable release for a new installation. Older supported installers are for recovery. An older app cannot open a workspace already upgraded by a newer version.</p>
       <div id="releases">
-        <p><a href="beta/#history">Windows beta version history →</a> View release notes, file sizes and checksums.</p>
+        <p><a href="beta/#history">Windows beta history →</a> · <a href="linux-beta/#history">Linux beta history →</a></p>
       </div>
     </section>
   </main>

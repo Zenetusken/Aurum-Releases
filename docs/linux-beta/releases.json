@@ -1,6 +1,24 @@
 [
   {
     "channel": "linux-beta",
+    "notes": "## Aurum Beta 6 for Linux x64\n\n### Before you update\n\nSave an encrypted workspace backup from **Settings \u2192 System**. Startup applies migrations 010 through 015 to support ledger review, trade scenarios, alert monitoring, fill receipts and conversion corrections. Evaluate pending market reviews again after upgrading. Keep your original statements and transaction files.\n\n### What to try\n\n1. Start on **Home** and compare today's result across all accounts. Open **Portfolio** to check holdings, cost, unsettled cash and flagged entries.\n2. Open a holding in **Research**. Choose **Plan a trade** to carry the symbol and account into **Trade Planning**. Compare a purchase, a sale and a CAD/USD conversion.\n3. Save the plan, record your reasoning in **Journal & Alerts** and link an existing transaction or record a partial fill. Aurum never sends orders to a broker.\n4. Compare US and Canadian listings separately. A holdings scan now requires complete coverage. Use **Data Collectors** to fill history gaps and follow saved records by source, even after a reload.\n5. Check both sides of a trade comparison for cash deficits between steps. Review foreign cash after closing the last holding and preview a paired correction to a manual currency exchange.\n\nStrategy Lab remains available in the advanced menu. Look for collector settings and developer tools in the same menu.\n\n### Beta limits\n\nUse sample data to test upgrades and overlapping imports. Review matches before confirming. The local server must be running to check price alerts. A short price movement between checks can be missed.\n\nChoose the DEB or RPM for your distribution. Verify the package checksum and detached signature before installation. Updates require an administrator prompt.",
+    "published": "2026-12-23",
+    "revision": "1a900921966da4d6484cdc81ae9be4c83125ac86",
+    "schema": "015",
+    "version": "2.1.0-linux-beta.6",
+    "files": {
+      "linux-x64.deb": {
+        "bytes": 194777400,
+        "sha256": "b7c90b496762803d663c402172435600042b551617c982b12e2075d09ed5cf52"
+      },
+      "linux-x64.rpm": {
+        "bytes": 174779873,
+        "sha256": "4822cc3f1bcf632d7c7468216652fa5faca7d54ed5913e00bf310bac32c89cbd"
+      }
+    }
+  },
+  {
+    "channel": "linux-beta",
     "notes": "## Aurum Beta 5 for Linux x64\n\nThis release hardens the desktop updater/restart pipeline and the document processing, statement synchronization, and portfolio accounting engine, and introduces database migration `009`.\n\n### Document processing & accounting\n\n- **RBC PDF, CSV, and annual parsers:** Fixed ReDoS backtracking on long activity lines, French fractional share counts and FX conversion details, signed debits, wide-margin layouts, multi-word activity codes, `INTEREST` withholding, `Combined Total` CSV resets, single-subtotal annual charges, and account-heading detection so balance lines never override registration detection.\n- **Statement sync & migration `009`:** Added immutability and ownership database triggers, shared-root sub-account separation (e.g., TFSA vs RRSP sharing an 8-digit root) with `sourceKeys` file attribution for merged monthly + annual and legacy uploads, immutable cross-batch ticker renames with clean rollback, `DLR.U.TO` and Canadian mutual fund (`RBF556`) support, odd-lot sells, reverse splits, 1-to-1 same-day FX pairing, and 1st-of-month manual backfill detection.\n- **Accounting & reconciliation:** Fixed pre-split historical quote scaling, separated native USD book cost from CRA CAD tax ACB on USD Return of Capital, added pre-flow TWR checkpoints and zero-opening MWR handling, decoupled settlement-date custody from trade-date replay, tightened month-end coverage rules, and added gross cash inflow/outflow checks.\n- **Imports & UX:** Isolated Excel (`.xlsx`) parsing in a memory-bounded Worker with ZIP-bomb checks; preserved `CASH` ETF rows in CSV imports; fixed positive import quality category totals, native `C$`/`$` snapshot formatting, client-side 10 MB checks, `uploadedCutoffs`, focus stability while typing, RBC lot book-cost validation, and CSV formula guards.\n\n### Desktop updater, installer & restart lifecycle\n\n- Replaced ad-hoc restart logic with a coordinated `RestartCoordinator` that runs preflight checks before shutting down active workspaces, prevents premature quit races during updates, and recovers cleanly to the launcher if administrator elevation is cancelled or an update fails.\n- Added root-verified Linux package updates with SHA-256 verification, tightened Electron fuses and launcher preload isolation, and hardened strategy sandbox execution.\n\n### Updating from Linux Beta 2\n\nOpen **Aurum Beta \u2192 Settings \u2192 System** and save an encrypted workspace backup before updating. Choose **Check for updates**, then **Restart now** and approve the Linux administrator prompt. Startup automatically applies migration `009` to a staged workspace copy while keeping your previous generation intact until startup succeeds.\n\n### First installation\n\nOn the [Linux beta download page](https://zenetusken.github.io/Aurum-Releases/linux-beta/), choose **DEB** for Ubuntu 24.04+ or Debian 13+, or **RPM** for current Fedora Workstation. Verify the installer checksum on the download page before opening the package. Signed checksums and detached OpenPGP signatures are included with this release.",
     "published": "2026-12-22",
     "revision": "1818ca11b3528d98ac3324bde2743e87f0a87804",
@@ -15,7 +33,8 @@
         "bytes": 174708961,
         "sha256": "f46eca36159518f0ef060605c846a77bdf48e83dd4a991203defe6fa294ec659"
       }
-    }
+    },
+    "supported": false
   },
   {
     "channel": "linux-beta",

@@ -1,6 +1,20 @@
 [
   {
     "channel": "windows-beta",
+    "notes": "## Aurum Beta 7 for Windows x64\n\n### Before you update\n\nSave an encrypted workspace backup from **Settings \u2192 System**. Startup applies migrations 010 through 015 to support ledger review, trade scenarios, alert monitoring, fill receipts and conversion corrections. Evaluate pending market reviews again after upgrading. Keep your original statements and transaction files.\n\n### What to try\n\n1. Start on **Home** and compare today's result across all accounts. Open **Portfolio** to check holdings, cost, unsettled cash and flagged entries.\n2. Open a holding in **Research**. Choose **Plan a trade** to carry the symbol and account into **Trade Planning**. Compare a purchase, a sale and a CAD/USD conversion.\n3. Save the plan, record your reasoning in **Journal & Alerts** and link an existing transaction or record a partial fill. Aurum never sends orders to a broker.\n4. Compare US and Canadian listings separately. A holdings scan now requires complete coverage. Use **Data Collectors** to fill history gaps and follow saved records by source, even after a reload.\n5. Check both sides of a trade comparison for cash deficits between steps. Review foreign cash after closing the last holding and preview a paired correction to a manual currency exchange.\n\nStrategy Lab remains available in the advanced menu. Look for collector settings and developer tools in the same menu.\n\n### Beta limits\n\nUse sample data to test upgrades and overlapping imports. Review matches before confirming. The local server must be running to check price alerts. A short price movement between checks can be missed.\n\nThe Windows beta installer has no Windows publisher signature. Keep device protections enabled. Verify the checksum and detached signature before installation.",
+    "published": "2026-12-23",
+    "revision": "1a900921966da4d6484cdc81ae9be4c83125ac86",
+    "schema": "015",
+    "version": "2.1.0-beta.7",
+    "files": {
+      "win32-x64.exe": {
+        "bytes": 188503853,
+        "sha256": "52dad48da6a8ad4bbf7aca8ca1db0918ee1e9865dd24cf0ded613d34701641bb"
+      }
+    }
+  },
+  {
+    "channel": "windows-beta",
     "notes": "## Aurum Beta 6 for Windows x64\n\nThis release hardens the Windows installer, updater, and restart pipeline alongside a full audit and remediation of the document processing, RBC statement synchronization, and portfolio accounting engine, and introduces database migration `009`.\n\n### Document processing & accounting\n\n- **RBC PDF, CSV, and annual parsers:** Fixed ReDoS backtracking on long activity lines, French fractional share counts and FX conversion details, signed debits, wide-margin layouts, multi-word activity codes, `INTEREST` withholding, `Combined Total` CSV resets, single-subtotal annual charges, and account-heading detection so balance lines never override registration detection.\n- **Statement sync & migration `009`:** Added immutability and ownership database triggers, shared-root sub-account separation (e.g., TFSA vs RRSP sharing an 8-digit root) with `sourceKeys` file attribution for merged monthly + annual and legacy uploads, immutable cross-batch ticker renames with clean rollback, `DLR.U.TO` and Canadian mutual fund (`RBF556`) support, odd-lot sells, reverse splits, 1-to-1 same-day FX pairing, and 1st-of-month manual backfill detection.\n- **Accounting & reconciliation:** Fixed pre-split historical quote scaling, separated native USD book cost from CRA CAD tax ACB on USD Return of Capital, added pre-flow TWR checkpoints and zero-opening MWR handling, decoupled settlement-date custody from trade-date replay, tightened month-end coverage rules, and added gross cash inflow/outflow checks.\n- **Imports & UX:** Isolated Excel (`.xlsx`) parsing in a memory-bounded Worker with ZIP-bomb checks; preserved `CASH` ETF rows in CSV imports; fixed positive import quality category totals, native `C$`/`$` snapshot formatting, client-side 10 MB checks, `uploadedCutoffs`, focus stability while typing, RBC lot book-cost validation, and CSV formula guards.\n\n### Desktop updater, installer & restart lifecycle\n\n- Replaced ad-hoc restart logic with a coordinated `RestartCoordinator` that runs preflight checks before shutting down active workspaces, prevents premature quit races during updates, and recovers cleanly to the launcher if installation fails.\n- Hardened Windows NSIS installer packaging, Electron fuses, launcher preload isolation, TUF metadata verification, and strategy sandbox execution.\n\n### Updating from Windows Beta 3\n\nOpen **Aurum Beta \u2192 Settings \u2192 System** and save an encrypted workspace backup before updating. Choose **Check for updates**, then **Restart now**. Startup automatically applies migration `009` to a staged workspace copy while keeping your previous generation intact until startup succeeds.\n\n### First installation\n\nUse the guided Windows x64 installer from the [Windows beta download page](https://zenetusken.github.io/Aurum-Releases/beta/) to run Aurum Beta alongside Aurum. Windows may warn or block setup and updates because the beta has no Windows publisher signature. Keep device protections enabled and verify the installer checksum and detached OpenPGP signature before running.",
     "published": "2026-12-23",
     "revision": "1818ca11b3528d98ac3324bde2743e87f0a87804",
@@ -11,7 +25,8 @@
         "bytes": 188441054,
         "sha256": "04b55cf3bfdde9e74fffc26b5a9fab4df7c91d5bb0fb95c87339e6510277d67b"
       }
-    }
+    },
+    "supported": false
   },
   {
     "channel": "windows-beta",

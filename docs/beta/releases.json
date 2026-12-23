@@ -1,6 +1,20 @@
 [
   {
     "channel": "windows-beta",
+    "notes": "## Aurum Beta 6 for Windows x64\n\nThis release hardens the Windows installer, updater, and restart pipeline alongside a full audit and remediation of the document processing, RBC statement synchronization, and portfolio accounting engine, and introduces database migration `009`.\n\n### Document processing & accounting\n\n- **RBC PDF, CSV, and annual parsers:** Fixed ReDoS backtracking on long activity lines, French fractional share counts and FX conversion details, signed debits, wide-margin layouts, multi-word activity codes, `INTEREST` withholding, `Combined Total` CSV resets, single-subtotal annual charges, and account-heading detection so balance lines never override registration detection.\n- **Statement sync & migration `009`:** Added immutability and ownership database triggers, shared-root sub-account separation (e.g., TFSA vs RRSP sharing an 8-digit root) with `sourceKeys` file attribution for merged monthly + annual and legacy uploads, immutable cross-batch ticker renames with clean rollback, `DLR.U.TO` and Canadian mutual fund (`RBF556`) support, odd-lot sells, reverse splits, 1-to-1 same-day FX pairing, and 1st-of-month manual backfill detection.\n- **Accounting & reconciliation:** Fixed pre-split historical quote scaling, separated native USD book cost from CRA CAD tax ACB on USD Return of Capital, added pre-flow TWR checkpoints and zero-opening MWR handling, decoupled settlement-date custody from trade-date replay, tightened month-end coverage rules, and added gross cash inflow/outflow checks.\n- **Imports & UX:** Isolated Excel (`.xlsx`) parsing in a memory-bounded Worker with ZIP-bomb checks; preserved `CASH` ETF rows in CSV imports; fixed positive import quality category totals, native `C$`/`$` snapshot formatting, client-side 10 MB checks, `uploadedCutoffs`, focus stability while typing, RBC lot book-cost validation, and CSV formula guards.\n\n### Desktop updater, installer & restart lifecycle\n\n- Replaced ad-hoc restart logic with a coordinated `RestartCoordinator` that runs preflight checks before shutting down active workspaces, prevents premature quit races during updates, and recovers cleanly to the launcher if installation fails.\n- Hardened Windows NSIS installer packaging, Electron fuses, launcher preload isolation, TUF metadata verification, and strategy sandbox execution.\n\n### Updating from Windows Beta 3\n\nOpen **Aurum Beta \u2192 Settings \u2192 System** and save an encrypted workspace backup before updating. Choose **Check for updates**, then **Restart now**. Startup automatically applies migration `009` to a staged workspace copy while keeping your previous generation intact until startup succeeds.\n\n### First installation\n\nUse the guided Windows x64 installer from the [Windows beta download page](https://zenetusken.github.io/Aurum-Releases/beta/) to run Aurum Beta alongside Aurum. Windows may warn or block setup and updates because the beta has no Windows publisher signature. Keep device protections enabled and verify the installer checksum and detached OpenPGP signature before running.",
+    "published": "2026-12-23",
+    "revision": "1818ca11b3528d98ac3324bde2743e87f0a87804",
+    "schema": "009",
+    "version": "2.1.0-beta.6",
+    "files": {
+      "win32-x64.exe": {
+        "bytes": 188441054,
+        "sha256": "04b55cf3bfdde9e74fffc26b5a9fab4df7c91d5bb0fb95c87339e6510277d67b"
+      }
+    }
+  },
+  {
+    "channel": "windows-beta",
     "notes": "## Aurum Beta for Windows x64\n\nUse the guided Windows x64 installer to run Aurum Beta alongside Aurum. Try the demo with sample data first. Analytics and PDF import are included. Only custom Python strategies need Docker.\n\nWindows may warn or block setup and updates because the beta has no Windows publisher signature. Keep security protections enabled. Verify the installer checksum on the beta page. The release also includes a detached OpenPGP signature.\n\nBeta keeps its accounts, workspaces and updates separate from stable. Aurum verifies signed update metadata and downloads newer betas automatically. Restart to install an update. Save encrypted backups in Settings \u2192 System.",
     "published": "2026-12-22",
     "revision": "ad8a28090516b495ad32db4f13ec2fc7237e933a",
@@ -11,6 +25,7 @@
         "bytes": 220996535,
         "sha256": "e3fd2039f73bb2aaef43bfdb24c2f8e2e24eb7dcf34e76705c9bd13cc7008d00"
       }
-    }
+    },
+    "supported": false
   }
 ]

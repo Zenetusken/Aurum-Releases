@@ -1,6 +1,28 @@
 [
   {
     "channel": "beta",
+    "notes": "## Aurum Beta 15 for Windows x64 and Linux x64\n\n### Before you update\n\nSave an encrypted workspace backup from **Settings \u2192 System**. Existing Windows beta (`v2.1.0-beta.14` / `v2.1.0-beta.12`) and legacy Linux beta (`v2.1.0-linux-beta.9`) workspaces, portfolios, ledger history, saved trade plans, encrypted provider settings (`market-providers.enc`), and local market history migrate seamlessly without data loss.\n\n### What\u2019s new\n\n1. **Create additional local accounts on Desktop:** Once a workspace has its local owner account set up, the **Sign In** screen now includes **Create an account** so you can add isolated local user accounts on the same computer. Each local account gets its own portfolios, watchlists, preferences, and one-time offline recovery code, while workspace-wide administration (backups, provider settings, background tray, sole-owner protection) remains restricted to the owner account.\n2. **Clearer sign-in & recovery states:** Surfaced explicit warnings on Desktop sign-in if a workspace has no active owner account (`workspaceUnrecoverable`), eliminated the post-signup redirect race so secondary Desktop accounts always see their offline recovery code before onboarding, and replaced silent closed-registration footers on self-hosted Web/Docker servers with clear guidance.\n3. **Documentation & dev ergonomics:** Fixed `./aurum.sh start dev` so `NODE_ENV=production` in `.env` never silently forces production mode in local dev, documented `REGISTRATION_MODE` in `.env.example`, and revamped `README.md`.\n\n### Beta limits\n\nUse sample data to test upgrades, multi-leg trade scenarios, and overlapping statement syncs. Free public feeds vary in coverage and delay; leave SEC contact configured if you rely on EDGAR XBRL and Form 4 filings.\n\nThe Windows beta installer has no Windows publisher signature; keep device protections enabled. On Linux, choose the DEB or RPM for your distribution (updates require an administrator prompt). Verify the package checksum and detached OpenPGP signature before installation.",
+    "published": "2026-12-26",
+    "revision": "0f44c419fd08c7738aebf5f751918a1644f1e24d",
+    "schema": "019",
+    "version": "2.1.0-beta.15",
+    "files": {
+      "linux-x64.deb": {
+        "bytes": 195055036,
+        "sha256": "f87011f08c5fc9be4304875758825a94ee6302153a5264647b309f75fc2ce2a3"
+      },
+      "linux-x64.rpm": {
+        "bytes": 175071561,
+        "sha256": "e5e8d6f69bed36cc8ddc358d7453be2e5ea8a32ae85f8c6404126a191d545681"
+      },
+      "win32-x64.exe": {
+        "bytes": 188769319,
+        "sha256": "d6b59d1d9c36bf32249503cd34ffb9bb86eb9624eb9bc67e7002008778e12fd1"
+      }
+    }
+  },
+  {
+    "channel": "beta",
     "notes": "## Aurum Beta 14 for Windows x64 and Linux x64\n\n### Unified beta channel\n\n`v2.1.0-beta.14` is the first unified beta release shipping Windows x64 (`.exe`) and Linux x64 (`.deb` and `.rpm`) installers together from a single synchronized `beta` channel, one signed `targets.json` manifest, and the unified `/beta/` download page and TUF update feed.\n\n### Before you update\n\nSave an encrypted workspace backup from **Settings \u2192 System**. Existing Windows beta (`v2.1.0-beta.12`) and legacy Linux beta (`v2.1.0-linux-beta.9`) workspaces, portfolios, ledger history, saved trade plans, encrypted provider settings (`market-providers.enc`), and local market history migrate seamlessly without data loss.\n\n- **Windows x64 testers:** Existing `v2.1.0-beta.12` installations update automatically from `/beta/`, or you can run the `.exe` installer directly.\n- **Linux x64 testers (one-time switch):** Install the `v2.1.0-beta.14` `.deb` or `.rpm` package once to move onto the unified `/beta/` update feed. Packages carry epoch `1` so `apt`, `dnf`, and desktop software installers upgrade cleanly in place from `v2.1.0-linux-beta.N`, and legacy `/linux-beta/` links redirect automatically to `/beta/`.\n\n### What\u2019s included\n\n1. **Synchronized cross-platform beta delivery:** Single verification pass, parallel Windows and Linux builds, unified `/beta/` installer selector with client-side SHA-256 verification, and legacy `linux-beta` workspace migration support.\n2. **Full `beta.12` / `linux-beta.9` baseline:** Includes all Authentication, Desktop Security, Cross-Workspace IA/WCAG 2.2 AA, and five primary investor workspace remediations (Home, Portfolio, Research, Trade Planning, and Journal & Alerts with migration `019_journal_closed_loop.sql`).\n\n### Beta limits\n\nUse sample data to test upgrades, multi-leg trade scenarios, and overlapping statement syncs. Free public feeds vary in coverage and delay; leave SEC contact configured if you rely on EDGAR XBRL and Form 4 filings.\n\nThe Windows beta installer has no Windows publisher signature; keep device protections enabled. On Linux, choose the DEB or RPM for your distribution (updates require an administrator prompt). Verify the package checksum and detached OpenPGP signature before installation.",
     "published": "2026-12-26",
     "revision": "94c1cba2ec5a3b9b65551c6f46835c5793fda917",
@@ -19,7 +41,8 @@
         "bytes": 188769483,
         "sha256": "ccb01f20256bcfaa4e323d40bbf177edea43b93071f098b90876926d801aec2d"
       }
-    }
+    },
+    "supported": false
   },
   {
     "channel": "windows-beta",

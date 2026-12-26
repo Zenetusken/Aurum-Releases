@@ -1,63 +1,28 @@
 <!doctype html>
-<html lang="en" data-channel="linux-beta">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Install Aurum Beta on Ubuntu, Debian or Fedora Workstation. Choose a Linux x64 package and check your download before installing.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-  <title>Aurum Beta for Linux</title>
+  <meta http-equiv="refresh" content="0; url=../beta/">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Aurum Beta moved to /beta/</title>
   <link rel="icon" href="../icon.png">
   <link rel="stylesheet" href="../download.css">
-  <script defer src="../download.js"></script>
 </head>
 <body>
   <header>
     <a class="brand" href="../"><img alt="" width="36" height="36" src="../icon.png"> Aurum</a>
-    <nav><a href="../">All platforms</a><a href="../beta/">Windows beta</a><a href="#setup">Setup guide</a><a href="#history">Version history</a></nav>
+    <nav><a href="../">All platforms</a><a href="../beta/">Public beta</a></nav>
   </header>
   <main>
     <div class="intro">
       <section>
-        <p class="tag" id="stable">Public beta</p>
-        <h1>Aurum Beta<br>for Linux</h1>
-        <p class="lead">Use Ubuntu 24.04 or newer, Debian 13 or newer, or current Fedora Workstation. Look for x64, AMD64 or x86_64 in your system’s About screen. ARM devices aren’t supported.</p>
-        <div id="installer" hidden>
-          <label for="platform">Choose your distribution</label>
-          <select id="platform"></select>
-          <a class="primary" id="download">Download beta</a>
-          <details>
-            <summary>Check the file before installing</summary>
-            <p>Select the package you downloaded. Your browser checks its SHA-256 checksum on this device. If the file doesn’t match, discard it.</p>
-            <input id="check-file" type="file" aria-label="Choose downloaded installer">
-            <p role="status" id="result"></p>
-            <code id="hash"></code>
-            <p>For independent verification, use the detached OpenPGP signature in version history and a trusted copy of the maintainer’s fingerprint.</p>
-          </details>
-        </div>
-        <p role="status" id="status">Checking for an approved Linux beta…</p>
-        <noscript>Enable JavaScript to see approved packages or visit <a href="https://github.com/Zenetusken/Aurum-Releases/releases">GitHub Releases</a>.</noscript>
+        <p class="tag">Public beta</p>
+        <h1>Windows &amp; Linux beta<br>are now unified</h1>
+        <p class="lead">Linux x64 (DEB and RPM) and Windows x64 beta installers now ship together under a single synchronized beta channel.</p>
+        <a class="primary" href="../beta/">Open Aurum Beta downloads →</a>
       </section>
-      <figure>
-        <img src="../portfolio.png" alt="Aurum portfolio ledger showing sample transactions">
-        <figcaption>Portfolio ledger &nbsp; / &nbsp; Simulated data</figcaption>
-      </figure>
     </div>
-    <section id="setup">
-      <h2>Start testing</h2>
-      <ol>
-        <li><h3>Install the package</h3>Check the download, then open it in your software installer. Choose Install and approve the system prompt. Your desktop may download dependencies, including the PDF tool.</li>
-        <li><h3>Try a demo</h3>Open Aurum Beta from Applications. Choose Try a demo, create a local account and save the recovery code offline. Keep any workspace passphrase separate.</li>
-        <li><h3>Get updates</h3>Verified Linux beta updates download automatically. Quit or choose Restart now in Settings → System and approve the installation prompt.</li>
-      </ol>
-      <details><summary>Which file should I choose?</summary><p>Ubuntu and Debian use the DEB package. Fedora Workstation uses RPM. Install only one. The app and analytics are included. Only custom Python strategies require Docker.</p></details>
-      <details><summary>What if the file won’t install?</summary><p>If an archive viewer opens, right-click the file and choose Open With, then your software installer. If your system blocks the package or a dependency is unavailable, keep verification enabled and ask your administrator for help.</p></details>
-      <details><summary>How do I leave the beta?</summary><p>Export an encrypted backup in Settings → System. Remove Aurum Beta from your software installer. Your local data stays on this computer. Stable releases use separate workspaces.</p></details>
-    </section>
-    <section id="history">
-      <h2>Linux beta history</h2>
-      <p>Use the newest version for a first installation. An older app cannot open an upgraded workspace.</p>
-      <div id="releases"></div>
-    </section>
   </main>
   <footer>Aurum Beta <a href="https://github.com/Zenetusken/Aurum-Releases/releases">All releases on GitHub ↗</a></footer>
 </body>

@@ -3,14 +3,16 @@
 const repo = 'https://github.com/Zenetusken/Aurum-Releases/releases/';
 const element = id => document.getElementById(id);
 const channel = document.documentElement.dataset.channel || 'stable';
-const beta = channel !== 'stable';
-const linuxBeta = channel === 'linux-beta';
+const beta = channel === 'beta';
 const windows = 'win32-x64.exe';
 const linux = {
-  'linux-x64.deb': ['Ubuntu / Debian · x64 (.deb)', 'Open the .deb file with your software installer.'],
-  'linux-x64.rpm': ['Fedora Workstation · x64 (.rpm)', 'Open the .rpm file with your software installer.'],
+  'linux-x64.deb': ['Linux · Ubuntu / Debian x64 (.deb)', 'Open the .deb file with your software installer.'],
+  'linux-x64.rpm': ['Linux · Fedora Workstation x64 (.rpm)', 'Open the .rpm file with your software installer.'],
 };
-const platforms = linuxBeta ? linux : beta ? { [windows]: ['Windows · 64-bit'] } : {
+const platforms = beta ? {
+  'win32-x64.exe': ['Windows · 64-bit (.exe)', 'Verify the checksum, then open the installer and follow the setup wizard.'],
+  ...linux,
+} : {
   'win32-x64.exe': ['Windows · 64-bit', 'Open the installer and check the publisher before continuing.'],
   'darwin-arm64.dmg': ['macOS · Apple silicon', 'On your Mac, choose About This Mac. Use this installer for an Apple M-series chip.'],
   'darwin-x64.dmg': ['macOS · Intel', 'On your Mac, choose About This Mac. Use this installer for an Intel processor.'],
@@ -188,13 +190,17 @@ function versionEntry(release, index) {
   const { version, files, notes, published } = release;
   if (typeof version !== 'string' || !files || typeof files !== 'object') throw Error('Missing version');
   if (beta) {
-    const parts = version.split(linuxBeta ? '-linux-beta.' : '-beta.');
-    if (release.channel !== channel || parts.length !== 2 || !stable.test(parts[0]) ||
+    const parts = version.split('-beta.');
+    const legacyWinBeta = release.channel === 'windows-beta';
+    if ((release.channel !== 'beta' && !legacyWinBeta) || parts.length !== 2 || !stable.test(parts[0]) ||
         !/^[1-9]\d{0,4}$/.test(parts[1]) || Number(parts[1]) > 65535) {
       throw Error('Invalid beta');
     }
-    if (index === 0 && Object.keys(files).length !== Object.keys(platforms).length) {
-      throw Error('Incomplete beta files');
+    if (index === 0) {
+      const expected = legacyWinBeta ? [windows] : Object.keys(platforms);
+      if (Object.keys(files).length !== expected.length || expected.some(id => !files[id])) {
+        throw Error('Incomplete beta files');
+      }
     }
   } else if (!stable.test(version) || release.channel) throw Error('Invalid stable release');
   const entry = document.createElement('details');
@@ -208,7 +214,7 @@ function versionEntry(release, index) {
   for (const [platform, [name]] of Object.entries(platforms)) {
     const file = files[platform];
     if (!file) {
-      if (index === 0) throw Error('Incomplete checksums');
+      if (index === 0 && (!beta || release.channel === 'beta')) throw Error('Incomplete checksums');
       continue;
     }
     if (!/^[0-9a-f]{64}$/.test(file.sha256) || !Number.isSafeInteger(file.bytes) || file.bytes < 1 || file.bytes >= 2 ** 31) {
@@ -279,17 +285,30 @@ async function load() {
 
   if (beta) {
     element('stable').textContent = 'Public beta  /  v' + version;
+    const winWarning = element('win-warning');
+    const hint = element('hint');
     if (select) {
-      for (const [id, [name]] of Object.entries(platforms)) select.add(new Option(name, id));
-      if (linuxBeta && client.fedora && files['linux-x64.rpm']) select.value = 'linux-x64.rpm';
+      for (const [id, [name]] of Object.entries(platforms)) {
+        if (files[id]) select.add(new Option(name, id));
+      }
+      if (!client.mobile && /Linux/i.test(client.platform) && !client.arm) {
+        if (client.fedora && files['linux-x64.rpm']) select.value = 'linux-x64.rpm';
+        else if (files['linux-x64.deb']) select.value = 'linux-x64.deb';
+      }
       select.onchange = choose;
     }
     function choose() {
       const id = select ? select.value : windows;
       const file = files[id];
       element('download').href = asset(version, id);
-      element('download').textContent = 'Download beta · ' + (select ? id.split('.')[1].toUpperCase() + ' · ' : '') + bytes(file) + ' ↓';
+      element('download').textContent = 'Download beta · ' + id.split('.')[1].toUpperCase() + ' · ' + bytes(file) + ' ↓';
       element('hash').textContent = file.sha256;
+      if (winWarning) winWarning.hidden = id !== windows;
+      if (hint) {
+        hint.textContent = !client.mobile && /Linux/i.test(client.platform) && client.arm
+          ? 'Linux ARM64 is not supported yet. Choose an x64 package on an AMD64/x86_64 PC.'
+          : (platforms[id]?.[1] || '');
+      }
       if (picker) {
         picker.accept = '.' + id.split('.')[1];
         picker.value = '';
@@ -340,7 +359,7 @@ async function load() {
 }
 load().catch(() => {
   element('status').textContent = beta
-    ? 'No approved installer is available for the ' + (linuxBeta ? 'Linux' : 'Windows') + ' beta right now.'
+    ? 'No approved installer is available for the public beta right now.'
     : 'No approved installer could be loaded for the stable channel. Please try again later.';
   element('status').hidden = false;
 });

@@ -1,6 +1,28 @@
 [
   {
     "channel": "beta",
+    "notes": "## Aurum Beta 17 for Windows x64 and Linux x64\n\n### Before you update\n\nSave an encrypted workspace backup from **Settings \u2192 System**. Existing Windows and Linux beta (`v2.1.0-beta.16` / `v2.1.0-beta.15` / `v2.1.0-beta.12`) and legacy Linux beta (`v2.1.0-linux-beta.9`) workspaces, portfolios, ledger history, saved trade plans, encrypted provider settings (`market-providers.enc`), and local market history migrate seamlessly without data loss.\n\n### What\u2019s new\n\n1. **Sharper Sector Performance breakdown algorithms & honest session phrasing:** Applied a shared `\u00b11.0%` balanced rotation deadband and symmetric `\u00b15.0%` strong rotation threshold across `Sector Rotation`, `Market Sentiment`, and `RotationGauge` (eliminating false risk-off alarms on sub-1% noise spreads); gated directional divergence on `>= 0.50%` counter-trend conviction so dead-last drifts on all-green sessions surface true cross-sectional **Rank Rotation** (`>= 5`-spot rank shifts with `>= 0.25%` daily dispersion and competition ranking on ties); fixed flat-session (`0.00%`) denominators and summaries, crash-day `Momentum` and `YTD Leadership` wording, missing-YTD coverage guards, and unsigned zero formatting; and unified `Market Overview`, `Sector Leaderboard` (`RANK`), `Sector Analysis`, and `Market Sentiment` on authoritative server-computed US equity session dates (keeping prior-day dates across pre-market, weekends, holidays, and phase boundaries without 23h Gold Futures or TSX timestamp contamination).\n2. **WCAG 2.2 AA contrast across all 4 color modes & High Contrast:** Calibrated all 22 sector heatmap tile foreground/background pairs across Premium, Classic, and `prefers-contrast: more` to verified >= 4.83:1 WCAG 2.2 AA contrast, locked heatmap rows/labels/rank pills to tile-safe polarity (`ChangeRow` non-wrapping labels and `VixGaugeCell` status truncation + ARIA session context), moved the 6 `Sector Analysis` insight cards and divergence badges onto mode-aware `surface-1` cards with sentiment accent borders, made the collapsible `Signal Breakdown` reactive to live Premium \u2194 Classic switches, and surfaced unchanged (`flat`) sector counts.\n\n### Beta limits\n\nUse sample data to test upgrades, multi-leg trade scenarios, and overlapping statement syncs. Free public feeds vary in coverage and delay; leave SEC contact configured if you rely on EDGAR XBRL and Form 4 filings.\n\nThe Windows beta installer has no Windows publisher signature; keep device protections enabled. On Linux, choose the DEB or RPM for your distribution (updates require an administrator prompt). Verify the package checksum and detached OpenPGP signature before installation.",
+    "published": "2026-12-26",
+    "revision": "0299b4fda6c3da19430d9e1067be1ad24d38d206",
+    "schema": "019",
+    "version": "2.1.0-beta.17",
+    "files": {
+      "linux-x64.deb": {
+        "bytes": 195065672,
+        "sha256": "224bae41600fe20dad8bfc653fdd317f62d3d88ea4f20beee6d29fc85b55fea4"
+      },
+      "linux-x64.rpm": {
+        "bytes": 175065353,
+        "sha256": "be68a1f2ccb4493d72425be1daa8feb968fee0ec04f01bf2c5a4b970b0361676"
+      },
+      "win32-x64.exe": {
+        "bytes": 188771606,
+        "sha256": "ed644f25e196d30e459f80ad10b7566440af4f44ee022e35a1a4d808519019be"
+      }
+    }
+  },
+  {
+    "channel": "beta",
     "notes": "## Aurum Beta 16 for Windows x64 and Linux x64\n\n### Before you update\n\nSave an encrypted workspace backup from **Settings \u2192 System**. Existing Windows beta (`v2.1.0-beta.15` / `v2.1.0-beta.14` / `v2.1.0-beta.12`) and legacy Linux beta (`v2.1.0-linux-beta.9`) workspaces, portfolios, ledger history, saved trade plans, encrypted provider settings (`market-providers.enc`), and local market history migrate seamlessly without data loss.\n\n### What\u2019s new\n\n1. **Accurate VIX & Market Sentiment across holidays and weekends:** Repaired Yahoo Finance's post-holiday/weekend rolled-forward `^VIX` `previousClose === price` (`0.00%`) quirk in both `quant-engine` (via `5d` daily bars with DuckDB official FRED `VIXCLS` fallback) and `backend` (`range=5d` distinct trading-session resolution), restoring accurate VIX daily moves, semantic labels, and unbiased 20%-weighted Market Sentiment scoring.\n2. **Consistent Sector YTD methodology & faster Market Overview loads:** Standardized all 11 sectors' YTD returns on Select Sector SPDR ETFs (`XLE`\u2013`XLRE`, eliminating the silent 10-ETF + 1-Index `^SP500-60` mismatch), consolidated major indices, sector indices, and sector ETFs into a single 30-symbol `v7` snapshot batch with forced-refresh coalescing and `/api/market/sectors/performance` response caching, and replaced 21 hourly `range=ytd` chart fetches with 24h-cached prior-year Dec 31 baselines prewarmed at startup.\n3. **Clearer Sector Heatmap & Breakdown cards:** Fixed `VixGaugeCell` zero-change text color polarity, aligned Trend Divergence and YTD Laggard copy thresholds (`edging up` / `rebounding` / `surging` / `dipping` / `fading` / `flat`) and `SectorAnalysis` keyword colorization, unified `Communication Services` as cyclical from `SECTOR_CONFIG`, disclosed `YTD (ETF)` provenance and closed session dates (e.g. `Dec 24` instead of `TODAY`), and prevented mid-word title/insight clipping.\n\n### Beta limits\n\nUse sample data to test upgrades, multi-leg trade scenarios, and overlapping statement syncs. Free public feeds vary in coverage and delay; leave SEC contact configured if you rely on EDGAR XBRL and Form 4 filings.\n\nThe Windows beta installer has no Windows publisher signature; keep device protections enabled. On Linux, choose the DEB or RPM for your distribution (updates require an administrator prompt). Verify the package checksum and detached OpenPGP signature before installation.",
     "published": "2026-12-26",
     "revision": "304e237a82fc53d4f6dae7939da84be27af18169",
@@ -19,7 +41,8 @@
         "bytes": 188773214,
         "sha256": "4a43e49b3f250976f78da83b459fc763343ff01f4f182d5d0d623ba2e1fd3410"
       }
-    }
+    },
+    "supported": false
   },
   {
     "channel": "beta",

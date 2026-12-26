@@ -1,6 +1,28 @@
 [
   {
     "channel": "beta",
+    "notes": "## Aurum Beta 16 for Windows x64 and Linux x64\n\n### Before you update\n\nSave an encrypted workspace backup from **Settings \u2192 System**. Existing Windows beta (`v2.1.0-beta.15` / `v2.1.0-beta.14` / `v2.1.0-beta.12`) and legacy Linux beta (`v2.1.0-linux-beta.9`) workspaces, portfolios, ledger history, saved trade plans, encrypted provider settings (`market-providers.enc`), and local market history migrate seamlessly without data loss.\n\n### What\u2019s new\n\n1. **Accurate VIX & Market Sentiment across holidays and weekends:** Repaired Yahoo Finance's post-holiday/weekend rolled-forward `^VIX` `previousClose === price` (`0.00%`) quirk in both `quant-engine` (via `5d` daily bars with DuckDB official FRED `VIXCLS` fallback) and `backend` (`range=5d` distinct trading-session resolution), restoring accurate VIX daily moves, semantic labels, and unbiased 20%-weighted Market Sentiment scoring.\n2. **Consistent Sector YTD methodology & faster Market Overview loads:** Standardized all 11 sectors' YTD returns on Select Sector SPDR ETFs (`XLE`\u2013`XLRE`, eliminating the silent 10-ETF + 1-Index `^SP500-60` mismatch), consolidated major indices, sector indices, and sector ETFs into a single 30-symbol `v7` snapshot batch with forced-refresh coalescing and `/api/market/sectors/performance` response caching, and replaced 21 hourly `range=ytd` chart fetches with 24h-cached prior-year Dec 31 baselines prewarmed at startup.\n3. **Clearer Sector Heatmap & Breakdown cards:** Fixed `VixGaugeCell` zero-change text color polarity, aligned Trend Divergence and YTD Laggard copy thresholds (`edging up` / `rebounding` / `surging` / `dipping` / `fading` / `flat`) and `SectorAnalysis` keyword colorization, unified `Communication Services` as cyclical from `SECTOR_CONFIG`, disclosed `YTD (ETF)` provenance and closed session dates (e.g. `Dec 24` instead of `TODAY`), and prevented mid-word title/insight clipping.\n\n### Beta limits\n\nUse sample data to test upgrades, multi-leg trade scenarios, and overlapping statement syncs. Free public feeds vary in coverage and delay; leave SEC contact configured if you rely on EDGAR XBRL and Form 4 filings.\n\nThe Windows beta installer has no Windows publisher signature; keep device protections enabled. On Linux, choose the DEB or RPM for your distribution (updates require an administrator prompt). Verify the package checksum and detached OpenPGP signature before installation.",
+    "published": "2026-12-26",
+    "revision": "304e237a82fc53d4f6dae7939da84be27af18169",
+    "schema": "019",
+    "version": "2.1.0-beta.16",
+    "files": {
+      "linux-x64.deb": {
+        "bytes": 195061276,
+        "sha256": "a936293c7c93c5bdff5333c9a3bed0688485e6d0096707ceda7d8bbb463668df"
+      },
+      "linux-x64.rpm": {
+        "bytes": 175055485,
+        "sha256": "d1b116aaf28ea188decac6ec9a97fcbd6d460be7c5bf6d1513d574a108cdd170"
+      },
+      "win32-x64.exe": {
+        "bytes": 188773214,
+        "sha256": "4a43e49b3f250976f78da83b459fc763343ff01f4f182d5d0d623ba2e1fd3410"
+      }
+    }
+  },
+  {
+    "channel": "beta",
     "notes": "## Aurum Beta 15 for Windows x64 and Linux x64\n\n### Before you update\n\nSave an encrypted workspace backup from **Settings \u2192 System**. Existing Windows beta (`v2.1.0-beta.14` / `v2.1.0-beta.12`) and legacy Linux beta (`v2.1.0-linux-beta.9`) workspaces, portfolios, ledger history, saved trade plans, encrypted provider settings (`market-providers.enc`), and local market history migrate seamlessly without data loss.\n\n### What\u2019s new\n\n1. **Create additional local accounts on Desktop:** Once a workspace has its local owner account set up, the **Sign In** screen now includes **Create an account** so you can add isolated local user accounts on the same computer. Each local account gets its own portfolios, watchlists, preferences, and one-time offline recovery code, while workspace-wide administration (backups, provider settings, background tray, sole-owner protection) remains restricted to the owner account.\n2. **Clearer sign-in & recovery states:** Surfaced explicit warnings on Desktop sign-in if a workspace has no active owner account (`workspaceUnrecoverable`), eliminated the post-signup redirect race so secondary Desktop accounts always see their offline recovery code before onboarding, and replaced silent closed-registration footers on self-hosted Web/Docker servers with clear guidance.\n3. **Documentation & dev ergonomics:** Fixed `./aurum.sh start dev` so `NODE_ENV=production` in `.env` never silently forces production mode in local dev, documented `REGISTRATION_MODE` in `.env.example`, and revamped `README.md`.\n\n### Beta limits\n\nUse sample data to test upgrades, multi-leg trade scenarios, and overlapping statement syncs. Free public feeds vary in coverage and delay; leave SEC contact configured if you rely on EDGAR XBRL and Form 4 filings.\n\nThe Windows beta installer has no Windows publisher signature; keep device protections enabled. On Linux, choose the DEB or RPM for your distribution (updates require an administrator prompt). Verify the package checksum and detached OpenPGP signature before installation.",
     "published": "2026-12-26",
     "revision": "0f44c419fd08c7738aebf5f751918a1644f1e24d",
@@ -19,7 +41,8 @@
         "bytes": 188769319,
         "sha256": "d6b59d1d9c36bf32249503cd34ffb9bb86eb9624eb9bc67e7002008778e12fd1"
       }
-    }
+    },
+    "supported": false
   },
   {
     "channel": "beta",

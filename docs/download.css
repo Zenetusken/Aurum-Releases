@@ -37,7 +37,7 @@ figure img { width: 100%; border: 1px solid var(--rule); border-radius: .7rem; b
 figcaption { text-align: center; margin-top: .6rem }
 #setup, #history { padding: 3.5rem 0 }
 ol { display: grid; grid-template-columns: repeat(3,1fr); gap: 2.5rem; list-style: none; padding: 0; margin-bottom: 2.2rem; counter-reset: step }
-li::before { counter-increment: step; content: '0' counter(step); font: 500 1rem monospace; color: var(--gold); display: block; margin: 0 0 1rem }
+#setup ol > li::before { counter-increment: step; content: '0' counter(step); font: 500 1rem monospace; color: var(--gold); display: block; margin: 0 0 1rem }
 summary { cursor: pointer; color: var(--gold); padding: .75rem 0; font-weight: 540 }
 details p { max-width: 74ch; margin-top: 0 }
 code { overflow-wrap: anywhere }

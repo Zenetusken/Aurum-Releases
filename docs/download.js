@@ -182,8 +182,21 @@ async function detectClient() {
   }
   const mobile = /Android|iPhone|iPad|iPod/i.test(ua) || /Android|iPhone|iPad/i.test(platform);
   const arm = /arm|aarch64/i.test(arch) || /aarch64|arm64|armv/i.test(platform);
+  const x86 = /x86/i.test(arch);
   const fedora = /Fedora|Red Hat|RHEL|Rocky|Alma|CentOS|SUSE/i.test(ua);
-  return { platform, ua, mobile, arm, fedora };
+  return { platform, ua, mobile, arm, x86, fedora };
+}
+
+function defaultPlatform(client, files) {
+  if (client.mobile) return null;
+  if (!beta && /Mac/i.test(client.platform)) {
+    return client.x86 && !client.arm ? 'darwin-x64.dmg' : 'darwin-arm64.dmg';
+  }
+  if (/Linux/i.test(client.platform) && !client.arm) {
+    if (client.fedora && files['linux-x64.rpm']) return 'linux-x64.rpm';
+    if (files['linux-x64.deb']) return 'linux-x64.deb';
+  }
+  return null;
 }
 
 function versionEntry(release, index) {
@@ -282,79 +295,54 @@ async function load() {
   const picker = element('check-file');
   const result = element('result');
   const select = element('platform');
+  const winWarning = element('win-warning');
+  const hint = element('hint');
 
-  if (beta) {
-    element('stable').textContent = 'Public beta  /  v' + version;
-    const winWarning = element('win-warning');
-    const hint = element('hint');
-    if (select) {
-      for (const [id, [name]] of Object.entries(platforms)) {
-        if (files[id]) select.add(new Option(name, id));
-      }
-      if (!client.mobile && /Linux/i.test(client.platform) && !client.arm) {
-        if (client.fedora && files['linux-x64.rpm']) select.value = 'linux-x64.rpm';
-        else if (files['linux-x64.deb']) select.value = 'linux-x64.deb';
-      }
-      select.onchange = choose;
+  if (select) {
+    for (const [id, [name]] of Object.entries(platforms)) {
+      if (!beta || files[id]) select.add(new Option(name, id));
     }
-    function choose() {
-      const id = select ? select.value : windows;
-      const file = files[id];
-      element('download').href = asset(version, id);
-      element('download').textContent = 'Download beta · ' + id.split('.')[1].toUpperCase() + ' · ' + bytes(file) + ' ↓';
-      element('hash').textContent = file.sha256;
-      if (winWarning) winWarning.hidden = id !== windows;
-      if (hint) {
-        hint.textContent = !client.mobile && /Linux/i.test(client.platform) && client.arm
-          ? 'Linux ARM64 is not supported yet. Choose an x64 package on an AMD64/x86_64 PC.'
-          : (platforms[id]?.[1] || '');
-      }
-      if (picker) {
-        picker.accept = '.' + id.split('.')[1];
-        picker.value = '';
-      }
-      if (result) result.textContent = '';
-    }
-    choose();
-    wireFileChecker(picker, select, result, version, files, 'Aurum Beta');
-    element('status').hidden = true;
-    element('installer').hidden = false;
-    return;
+    const preferred = defaultPlatform(client, files);
+    if (preferred && files[preferred]) select.value = preferred;
   }
 
-  for (const [id, [name]] of Object.entries(platforms)) select.add(new Option(name, id));
-  if (!client.mobile) {
-    if (/Mac/i.test(client.platform)) {
-      select.value = client.arm || !/x86/i.test(client.ua) ? 'darwin-arm64.dmg' : 'darwin-x64.dmg';
-      if (navigator.userAgentData?.getHighEntropyValues && !client.arm) {
-        select.value = 'darwin-x64.dmg';
-      }
-    } else if (/Linux/i.test(client.platform) && !client.arm) {
-      select.value = client.fedora ? 'linux-x64.rpm' : 'linux-x64.deb';
-    }
-  }
-  function pick() {
-    const id = select.value;
+  function updateSelection() {
+    const id = select ? select.value : windows;
+    const file = files[id];
+    const ext = id.split('.')[1];
     element('download').href = asset(version, id);
-    element('download').textContent = 'Download Aurum · ' + bytes(files[id]) + ' ↓';
-    element('hint').textContent = client.mobile
-      ? 'Aurum Desktop runs on Windows, macOS and Linux computers. ' + platforms[id][1]
-      : /Linux/i.test(client.platform) && client.arm
-        ? 'Linux ARM64 is not supported yet. Choose an x64 package on an AMD64/x86_64 PC.'
-        : platforms[id][1];
-    element('hash').textContent = files[id].sha256;
+    element('download').textContent = beta
+      ? 'Download beta · ' + ext.toUpperCase() + ' · ' + bytes(file) + ' ↓'
+      : 'Download Aurum · ' + bytes(file) + ' ↓';
+    element('hash').textContent = file.sha256;
+    if (winWarning) winWarning.hidden = id !== windows;
+    if (hint) {
+      const platformHint = platforms[id]?.[1] || '';
+      if (!beta && client.mobile) {
+        hint.textContent = 'Aurum Desktop runs on Windows, macOS and Linux computers. ' + platformHint;
+      } else if (!client.mobile && /Linux/i.test(client.platform) && client.arm) {
+        hint.textContent = 'Linux ARM64 is not supported yet. Choose an x64 package on an AMD64/x86_64 PC.';
+      } else {
+        hint.textContent = platformHint;
+      }
+    }
     if (picker) {
-      picker.accept = '.' + id.split('.')[1];
+      picker.accept = '.' + ext;
       picker.value = '';
     }
     if (result) result.textContent = '';
   }
-  select.onchange = pick;
-  pick();
-  wireFileChecker(picker, select, result, version, files, 'Aurum');
-  element('stable').textContent = 'Latest stable  /  v' + version;
-  element('availability').hidden = true;
-  element('stable-history').hidden = false;
+
+  if (select) select.onchange = updateSelection;
+  updateSelection();
+  wireFileChecker(picker, select, result, version, files, beta ? 'Aurum Beta' : 'Aurum');
+  element('stable').textContent = (beta ? 'Public beta  /  v' : 'Latest stable  /  v') + version;
+  if (beta) {
+    element('status').hidden = true;
+  } else {
+    element('availability').hidden = true;
+    element('stable-history').hidden = false;
+  }
   element('installer').hidden = false;
 }
 load().catch(() => {

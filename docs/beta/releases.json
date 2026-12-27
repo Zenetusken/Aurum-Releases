@@ -1,6 +1,28 @@
 [
   {
     "channel": "beta",
+    "notes": "## Aurum Beta 18 for Windows x64 and Linux x64\n\n### Before you update\n\nSave an encrypted workspace backup from **Settings \u2192 System**. Existing Windows and Linux beta (`v2.1.0-beta.17` / `v2.1.0-beta.16` / `v2.1.0-beta.15` / `v2.1.0-beta.12`) and legacy Linux beta (`v2.1.0-linux-beta.9`) workspaces, portfolios, ledger history, saved trade plans, encrypted provider settings (`market-providers.enc`), and local market history migrate seamlessly without data loss.\n\n### What\u2019s new\n\n1. **Portfolio accounting, dividends & backup reliability:** Fixed `GET /api/portfolios/dividend-history/:symbol` symbol validation, prevented historical dividend re-classification double-capture, guarded zero-share and same-day special dividends, fixed stale `net_amount` on edited imported trades and `$0`-cost USD tax-lot CAD basis, tightened CSV currency header matching and `N/A`/`S/O` row handling, restored Migration 012 alert coverage fields and Migration 019 journal backup fields, enforced cumulative watchlist/alert quotas and bcrypt 72-byte UTF-8 checks across all password endpoints, made account deletion atomic, and removed a redundant SQLite ledger scan from portfolio history and drawdown calculations.\n2. **Market analytics, quant engine & sandbox hardening:** Fixed sector YTD January-bar fallbacks, `/overview` phase-keyed coalescing, TSX pre-open intraday cache clamping, cached live quote vs EOD attribution, Canadian dotted\u2194dashed DuckDB symbol resolution, `^VIX` chart low repair, weekend/holiday backtest corporate actions, vectorized NumPy indicator performance (preserving full parity), TSX Dec 24 early-close extended-hours bounds, and hardened `strategy-sandbox` execution (bounded output overflow kills, PID-safe process cleanup, async-signal-safe `SIGTERM` shutdown, and YAML alias-bomb protection).\n3. **Frontend responsiveness, state & WCAG 2.2 AA polish:** Fixed `quoteStore` chart subscriber persistence across re-login, overlapping `earningsStore` fetch races, `CompareStocks` initial mount hydration and `ResizeObserver` sizing, `Compare` radar chart contrast (`Add Stock`) and WCAG 2.5.3 SVG category label matching, `StockDetail`/`WatchlistDetail` route-param state resets, `StockChart` MACD/ATR pane forwarding, hidden-tab SSE alert notifications and quote-stream pausing, `MarketSentiment` Classic-mode reactivity, `LegendInsightsSections` negative-ratio and neutral-beta framing, and consolidated shared modal, export, holiday, and formatting utilities while removing dead code across all modules.\n4. **Desktop installer, updater & ops reliability:** Fixed Windows rotating log rename ordering, post-quit `Tray` guards, macOS Squirrel proxy cleanup and restart races, TOCTOU-hardened Linux root update staging (`linux-update.sh`), `0o600` TUF key creation, recursive Linux `.so` library checks, and removed obsolete legacy Redis scripts from `aurum.sh`.\n\n### Beta limits\n\nUse sample data to test upgrades, multi-leg trade scenarios, and overlapping statement syncs. Free public feeds vary in coverage and delay; leave SEC contact configured if you rely on EDGAR XBRL and Form 4 filings.\n\nThe Windows beta installer has no Windows publisher signature; keep device protections enabled. On Linux, choose the DEB or RPM for your distribution (updates require an administrator prompt). Verify the package checksum and detached OpenPGP signature before installation.",
+    "published": "2026-12-27",
+    "revision": "4bdfbfeb7371ecbf6ff730549aefca6c37c70943",
+    "schema": "019",
+    "version": "2.1.0-beta.18",
+    "files": {
+      "linux-x64.deb": {
+        "bytes": 195091764,
+        "sha256": "a3b551188d715ccba564a14d0d21823938b7b0eeea01f7ad5cc44925b7baea5f"
+      },
+      "linux-x64.rpm": {
+        "bytes": 175095753,
+        "sha256": "6ff7e838b31392f8247b25f4b50183dad6b00612b2d8cac9af41c3ae2e309f50"
+      },
+      "win32-x64.exe": {
+        "bytes": 188809796,
+        "sha256": "17f0bd8de7ea7fb81bbf458ca276d6dea1518a4a5a229a9944e42455b81f7dc8"
+      }
+    }
+  },
+  {
+    "channel": "beta",
     "notes": "## Aurum Beta 17 for Windows x64 and Linux x64\n\n### Before you update\n\nSave an encrypted workspace backup from **Settings \u2192 System**. Existing Windows and Linux beta (`v2.1.0-beta.16` / `v2.1.0-beta.15` / `v2.1.0-beta.12`) and legacy Linux beta (`v2.1.0-linux-beta.9`) workspaces, portfolios, ledger history, saved trade plans, encrypted provider settings (`market-providers.enc`), and local market history migrate seamlessly without data loss.\n\n### What\u2019s new\n\n1. **Sharper Sector Performance breakdown algorithms & honest session phrasing:** Applied a shared `\u00b11.0%` balanced rotation deadband and symmetric `\u00b15.0%` strong rotation threshold across `Sector Rotation`, `Market Sentiment`, and `RotationGauge` (eliminating false risk-off alarms on sub-1% noise spreads); gated directional divergence on `>= 0.50%` counter-trend conviction so dead-last drifts on all-green sessions surface true cross-sectional **Rank Rotation** (`>= 5`-spot rank shifts with `>= 0.25%` daily dispersion and competition ranking on ties); fixed flat-session (`0.00%`) denominators and summaries, crash-day `Momentum` and `YTD Leadership` wording, missing-YTD coverage guards, and unsigned zero formatting; and unified `Market Overview`, `Sector Leaderboard` (`RANK`), `Sector Analysis`, and `Market Sentiment` on authoritative server-computed US equity session dates (keeping prior-day dates across pre-market, weekends, holidays, and phase boundaries without 23h Gold Futures or TSX timestamp contamination).\n2. **WCAG 2.2 AA contrast across all 4 color modes & High Contrast:** Calibrated all 22 sector heatmap tile foreground/background pairs across Premium, Classic, and `prefers-contrast: more` to verified >= 4.83:1 WCAG 2.2 AA contrast, locked heatmap rows/labels/rank pills to tile-safe polarity (`ChangeRow` non-wrapping labels and `VixGaugeCell` status truncation + ARIA session context), moved the 6 `Sector Analysis` insight cards and divergence badges onto mode-aware `surface-1` cards with sentiment accent borders, made the collapsible `Signal Breakdown` reactive to live Premium \u2194 Classic switches, and surfaced unchanged (`flat`) sector counts.\n\n### Beta limits\n\nUse sample data to test upgrades, multi-leg trade scenarios, and overlapping statement syncs. Free public feeds vary in coverage and delay; leave SEC contact configured if you rely on EDGAR XBRL and Form 4 filings.\n\nThe Windows beta installer has no Windows publisher signature; keep device protections enabled. On Linux, choose the DEB or RPM for your distribution (updates require an administrator prompt). Verify the package checksum and detached OpenPGP signature before installation.",
     "published": "2026-12-26",
     "revision": "0299b4fda6c3da19430d9e1067be1ad24d38d206",
@@ -19,7 +41,8 @@
         "bytes": 188771606,
         "sha256": "ed644f25e196d30e459f80ad10b7566440af4f44ee022e35a1a4d808519019be"
       }
-    }
+    },
+    "supported": false
   },
   {
     "channel": "beta",

@@ -1,6 +1,28 @@
 [
   {
     "channel": "beta",
+    "notes": "## Highlights\n\n- Start with virtual cash or copy a tracked portfolio to compare an alternative investment decision with the original account, starting holdings and a benchmark.\n- Review virtual trades and strategy proposals, add reflections and see transaction costs. Automatic virtual execution requires separate permission.\n- Try Aurum with temporary sample data, or sign in to practice without creating a tracked account.\n- Improved dated exchange rates, daily returns and earnings evidence.\n\n## Before upgrading\n\nSave an encrypted workspace backup. This version adds paper portfolio history in database migration 021. Restoring a backup pauses automation and clears pending approvals.\n\nThe Windows beta uses detached OpenPGP signatures and signed update metadata. Windows may display an unknown publisher warning. Keep platform protections enabled.",
+    "published": "2026-12-28",
+    "revision": "1c17baa68c02fe57f9d947de0729d14133b189dd",
+    "schema": "021",
+    "version": "2.1.0-beta.20",
+    "files": {
+      "linux-x64.deb": {
+        "bytes": 195732964,
+        "sha256": "17809c7e38447e8af74e224a9cc06e9f2e4fd2ccd93ba37bdb42bc85a7f3ca86"
+      },
+      "linux-x64.rpm": {
+        "bytes": 175460297,
+        "sha256": "95f6ff5d2b70a0be4dca708510260c3d178273d589a6f4db35d70b6847039973"
+      },
+      "win32-x64.exe": {
+        "bytes": 184795136,
+        "sha256": "c10e4489e426a555b56c54b619f6f318de27b8b024632fc533013c62b1efcb94"
+      }
+    }
+  },
+  {
+    "channel": "beta",
     "notes": "## Aurum Beta 19 for Windows x64 and Linux x64\n\n### Before you update\n\nSave an encrypted workspace backup from **Settings \u2192 System**. Existing Windows and Linux beta (`v2.1.0-beta.18` / `v2.1.0-beta.17` / `v2.1.0-beta.16` / `v2.1.0-beta.15` / `v2.1.0-beta.12`) and legacy Linux beta (`v2.1.0-linux-beta.9`) workspaces, portfolios, ledger history, saved trade plans, encrypted provider settings (`market-providers.enc`), and local market history migrate seamlessly without data loss.\n\n### What\u2019s new\n\n1. **Holdings CSV, XLSX & RBC Direct Investing import overhaul:** Fixed real-world RBC `Holdings <account> <Date>.csv` exports (including weekend snapshot dates via Bank of Canada FX carry-forward, `N/A`/`S/O`/`\u2014` markers, `(CA$)`/`(US$)` header suffixes, slash class shares like `BRK/B`, negative margin cash, trailing Excel commas, and balance-section termination); added direct import into existing portfolios (`POST /api/portfolios/import/into/:id`) with explicit **Add to portfolio** vs. **Replace opening snapshot** modes and atomic `imported_at`/double-count guards; unified encoding (`UTF-8`, `UTF-16LE/BE`, `Windows-1252`), bounded RFC 4180 CSV/TSV/`sep=` parsing, regional numbers, flexible dates (preserving afternoon Excel serials), 15-row header scanning, interactive Column Mapping (with duplicate-column guards and explicit unmaps), junior Canadian `.V`/`.CN`/`.NE` preview-to-create parity, and strict ZIP64 EOCD verification inside the isolated XLSX Worker thread.\n2. **Transaction CSV import accuracy & reconciliation guards:** Added broad English/French broker header and action aliases (including Aurum History CSV round-trip, `DRIP`, `ROC`, `NRT`, `Settlement Date` fallback, and debit/margin interest sign normalization); preserved chronological same-day `SELL \u2192 BUY` CRA ACB ordering with surgical shortfall-only repair; resolved amount-only dividends against held share balances; hardened preview draft caching (binding `columnMapping`, decoupling user FX rates from preview versions, and enforcing per-user draft quotas); fixed dual-listed `RY.TO` + `RY` symbol routing and raw-header `(CAD)`/`(USD)` column exclusion; and protected committed statement-matched manual rows from destructive batch rollbacks or listing changes.\n3. **PDF statement sync, accounting & custom price CSV hardening:** Isolated multi-page continuation headers from activity/holdings rows (`pageHeading`), guarded `isActivityAlias` against closed-security and share-class collisions, prevented pending-table column leakage onto disclosure pages while preserving page-spanning continuations, tightened French 4-digit decimal total matching and wrapped issuer/annual-report headers, fixed segregated partial-`N/A` book-cost aggregation and rounded `ROC` unit derivation, bounded failed statement drafts and per-user PDF parsing queues, switched `readBooks` caching to a streamed SHA-256 quote watermark, added atomic `ON CONFLICT` protection for `user_import` quotes in DuckDB, expanded `overwrite: false` verification across symbol aliases (`BRK.B`/`BRK-B`, `RBF556`/`RBF556.TO`), aligned FastAPI/OpenAPI `PriceImportResponse`, and preserved external `AURUM_PDFTOTEXT` overrides on desktop.\n4. **Unified frontend import & reconciliation UX:** Added **Import** entry points across portfolio headers, empty states, and tabs with two-way Holdings \u2194 Transactions handoff (fixed under React `<StrictMode>`), downloadable sample CSV, CAD-only transaction FX filtering, accumulated multi-date `\"Re-preview with rates\"` without losing selections, inline `EUR \u2192 USD` fixing, RBC same-currency duplicate review, `Retry-After` 429 countdowns and CSRF fetch race protection, stable `MissingRates` focus on >6 dates, safe duplicate-file fingerprint removal and expired-batch retry recovery, statement-date `coverageMonths`, Windows-1252/UTF-16LE custom price CSV decoding, and WCAG 2.2 AA / ARIA 1.2 fixes.\n\n### Beta limits\n\nUse sample data to test upgrades, multi-leg trade scenarios, and overlapping statement syncs. Free public feeds vary in coverage and delay; leave SEC contact configured if you rely on EDGAR XBRL and Form 4 filings.\n\nThe Windows beta installer has no Windows publisher signature; keep device protections enabled. On Linux, choose the DEB or RPM for your distribution (updates require an administrator prompt). Verify the package checksum and detached OpenPGP signature before installation.",
     "published": "2026-12-27",
     "revision": "85fc51791de58f5b460183de52bc9aa88c65be0f",
@@ -19,7 +41,8 @@
         "bytes": 188858461,
         "sha256": "baafe0048896d70c218e9408f3b3d629b6eb22990bda3d8f365d82c0367055f5"
       }
-    }
+    },
+    "supported": false
   },
   {
     "channel": "beta",

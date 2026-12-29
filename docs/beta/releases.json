@@ -1,6 +1,28 @@
 [
   {
     "channel": "beta",
+    "notes": "## Before updating\n\nSave an encrypted workspace backup in **Settings \u2192 System**. This release applies database migration 022 to protect paper portfolio history and check account ownership. Restoring a backup pauses paper automation and clears pending approvals.\n\n## What changed\n\n- Resetting or leaving a temporary demo stops quote updates and pending requests before Aurum removes the workspace. If a network change interrupts the demo dashboard while it loads, Aurum can reload it once.\n- Paper portfolios keep unsaved edits during refreshes. Full sales clear the remaining position, rebalancing accounts for trading costs, and skipped trades show how many shares remain.\n- Paper comparisons use payment dates for dividends and check exchange rates, splits and trading calendars. Historical market data without verified opening prices remains marked as unverified after an upgrade.\n- Daily prices and earnings reactions now wait for the relevant market session to finish.\n\n## Installation\n\nChoose the Windows x64 installer or the Linux x64 DEB or RPM for your distribution. The Windows beta has a detached OpenPGP signature and signed update metadata. It does not have an Authenticode publisher signature, so Windows may show an unknown publisher warning. Keep device protections enabled.",
+    "published": "2026-12-29",
+    "revision": "5cbf984631c2c721d3fb5052d42b6a2412a46954",
+    "schema": "022",
+    "version": "2.1.0-beta.21",
+    "files": {
+      "linux-x64.deb": {
+        "bytes": 195746292,
+        "sha256": "4fa550cc3b2082721573743c5404561274fab81e2306b18c6087bf392a38bfe4"
+      },
+      "linux-x64.rpm": {
+        "bytes": 175440369,
+        "sha256": "9efafaa05f5352bb054294b73ef8dcf525c18b89cd1795a4dd7cdb6cabfd124d"
+      },
+      "win32-x64.exe": {
+        "bytes": 184811880,
+        "sha256": "032cdb80151d4586f1f8b63aaef99875853b26c03f23a59f594ceaa2b5221cf0"
+      }
+    }
+  },
+  {
+    "channel": "beta",
     "notes": "## Highlights\n\n- Start with virtual cash or copy a tracked portfolio to compare an alternative investment decision with the original account, starting holdings and a benchmark.\n- Review virtual trades and strategy proposals, add reflections and see transaction costs. Automatic virtual execution requires separate permission.\n- Try Aurum with temporary sample data, or sign in to practice without creating a tracked account.\n- Improved dated exchange rates, daily returns and earnings evidence.\n\n## Before upgrading\n\nSave an encrypted workspace backup. This version adds paper portfolio history in database migration 021. Restoring a backup pauses automation and clears pending approvals.\n\nThe Windows beta uses detached OpenPGP signatures and signed update metadata. Windows may display an unknown publisher warning. Keep platform protections enabled.",
     "published": "2026-12-28",
     "revision": "1c17baa68c02fe57f9d947de0729d14133b189dd",
@@ -19,7 +41,8 @@
         "bytes": 184795136,
         "sha256": "c10e4489e426a555b56c54b619f6f318de27b8b024632fc533013c62b1efcb94"
       }
-    }
+    },
+    "supported": false
   },
   {
     "channel": "beta",

@@ -1,6 +1,28 @@
 [
   {
     "channel": "beta",
+    "notes": "## Before updating\n\nSave an encrypted workspace backup in **Settings \u2192 System**. If you restore a backup, review paper strategies before resuming them. Restoring pauses automation and clears pending approvals.\n\n## What changed\n\n- Open a tracked account's **Overview** to see its dated CAD balance and today's investment result. Switch between balances and daily changes, then follow the links to the transactions, holdings and statements behind each amount.\n- Unfinished CSV reviews stay with their account. Aurum checks for changes to the ledger before applying the import.\n- Paper portfolios now handle opening splits, recurring dividends, withholding and mixed-currency rebalances more accurately. Correcting a full sale uses the shares held at the original sale.\n- Strategy previews and fills recheck credited distributions, including payments from holdings you sold. Missing market history or a withdrawn distribution can pause a rebalance. Review **Strategy** for the reason.\n- Quotes and charts now account for delayed closes, holidays and missing sessions. Late responses no longer replace a newer paper transaction or interrupt Back navigation. Demo reset and exit share a single pending action.\n\n## Installation\n\nChoose the Windows x64 EXE or the Linux x64 DEB or RPM for your distribution. Windows may show an unknown publisher warning because this beta has no Authenticode publisher signature. Keep device protections enabled. All three installers have detached OpenPGP signatures and signed update metadata.",
+    "published": "2026-12-29",
+    "revision": "1577610bcddd552d25529f5a551ada4992baa922",
+    "schema": "022",
+    "version": "2.1.0-beta.22",
+    "files": {
+      "linux-x64.deb": {
+        "bytes": 195854328,
+        "sha256": "b0c771fea67771e24ed814278f432d104a7eaef23fb7645bdb92625e8b93b09e"
+      },
+      "linux-x64.rpm": {
+        "bytes": 175557101,
+        "sha256": "3a0b71288f3afe7a2a8222e05a90aa05ae6018ab1f12715ce942240f62d5ce03"
+      },
+      "win32-x64.exe": {
+        "bytes": 184908739,
+        "sha256": "7a192e641381f40dffd16543388dcf1692dddbc2fe4468bc3e5a53e538a667ea"
+      }
+    }
+  },
+  {
+    "channel": "beta",
     "notes": "## Before updating\n\nSave an encrypted workspace backup in **Settings \u2192 System**. This release applies database migration 022 to protect paper portfolio history and check account ownership. Restoring a backup pauses paper automation and clears pending approvals.\n\n## What changed\n\n- Resetting or leaving a temporary demo stops quote updates and pending requests before Aurum removes the workspace. If a network change interrupts the demo dashboard while it loads, Aurum can reload it once.\n- Paper portfolios keep unsaved edits during refreshes. Full sales clear the remaining position, rebalancing accounts for trading costs, and skipped trades show how many shares remain.\n- Paper comparisons use payment dates for dividends and check exchange rates, splits and trading calendars. Historical market data without verified opening prices remains marked as unverified after an upgrade.\n- Daily prices and earnings reactions now wait for the relevant market session to finish.\n\n## Installation\n\nChoose the Windows x64 installer or the Linux x64 DEB or RPM for your distribution. The Windows beta has a detached OpenPGP signature and signed update metadata. It does not have an Authenticode publisher signature, so Windows may show an unknown publisher warning. Keep device protections enabled.",
     "published": "2026-12-29",
     "revision": "5cbf984631c2c721d3fb5052d42b6a2412a46954",
@@ -19,7 +41,8 @@
         "bytes": 184811880,
         "sha256": "032cdb80151d4586f1f8b63aaef99875853b26c03f23a59f594ceaa2b5221cf0"
       }
-    }
+    },
+    "supported": false
   },
   {
     "channel": "beta",

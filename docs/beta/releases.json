@@ -1,6 +1,28 @@
 [
   {
     "channel": "beta",
+    "notes": "## Before updating\n\nSave an encrypted workspace backup in **Settings \u2192 System**. If you use Python strategies and Aurum asks you to prepare the worker again, start Docker, select **Prepare isolated worker**, then reopen your workspace. Older workspaces need this step once. Rule-based strategies work without Docker.\n\n## What changed\n\n- Home and Trade Planning now use posted cash for today's balances and shortfalls. Daily results separate currency conversion costs, debit interest and investment income. Missing exchange rates leave affected amounts unavailable.\n- Canadian FundSERV listings now follow Canadian trading sessions. Replay and the ledger use the same withholding estimates for USD distributions.\n- Search applies regional filters before limiting results. Watchlist returns use complete periods, and Compare shows prices and changes from the same observation.\n- Journal filters stay in place as you edit or change pages. Delayed quotes and strategy checks no longer replace newer selections.\n- Strategy rules catch incompatible comparisons. The desktop app checks that the Python worker matches the installed version and recovers if an update disappears during restart.\n\n## Installation\n\nChoose the Windows x64 EXE or the Linux x64 DEB or RPM for your distribution. Windows may show an unknown publisher warning because this beta has no Authenticode publisher signature. Keep device protections enabled. All three installers have detached OpenPGP signatures and signed update metadata.",
+    "published": "2026-12-29",
+    "revision": "305e12d7e2b306971529eedede7c0b26852c3aab",
+    "schema": "022",
+    "version": "2.1.0-beta.23",
+    "files": {
+      "linux-x64.deb": {
+        "bytes": 195853116,
+        "sha256": "cd83b1ede9bf8fb2a3bcb9c72295232e9117d9bad4a1c65565cfd27ebe802ec9"
+      },
+      "linux-x64.rpm": {
+        "bytes": 175559101,
+        "sha256": "4d382948c2aa6f50d7a6a82eb5857d3003ac23978f0157e80b11ca9bb670e82e"
+      },
+      "win32-x64.exe": {
+        "bytes": 184930480,
+        "sha256": "1f18fec39e85b0a75a6ea68c8147a15d4480cb472996d33b9532eb449855e92a"
+      }
+    }
+  },
+  {
+    "channel": "beta",
     "notes": "## Before updating\n\nSave an encrypted workspace backup in **Settings \u2192 System**. If you restore a backup, review paper strategies before resuming them. Restoring pauses automation and clears pending approvals.\n\n## What changed\n\n- Open a tracked account's **Overview** to see its dated CAD balance and today's investment result. Switch between balances and daily changes, then follow the links to the transactions, holdings and statements behind each amount.\n- Unfinished CSV reviews stay with their account. Aurum checks for changes to the ledger before applying the import.\n- Paper portfolios now handle opening splits, recurring dividends, withholding and mixed-currency rebalances more accurately. Correcting a full sale uses the shares held at the original sale.\n- Strategy previews and fills recheck credited distributions, including payments from holdings you sold. Missing market history or a withdrawn distribution can pause a rebalance. Review **Strategy** for the reason.\n- Quotes and charts now account for delayed closes, holidays and missing sessions. Late responses no longer replace a newer paper transaction or interrupt Back navigation. Demo reset and exit share a single pending action.\n\n## Installation\n\nChoose the Windows x64 EXE or the Linux x64 DEB or RPM for your distribution. Windows may show an unknown publisher warning because this beta has no Authenticode publisher signature. Keep device protections enabled. All three installers have detached OpenPGP signatures and signed update metadata.",
     "published": "2026-12-29",
     "revision": "1577610bcddd552d25529f5a551ada4992baa922",
@@ -19,7 +41,8 @@
         "bytes": 184908739,
         "sha256": "7a192e641381f40dffd16543388dcf1692dddbc2fe4468bc3e5a53e538a667ea"
       }
-    }
+    },
+    "supported": false
   },
   {
     "channel": "beta",

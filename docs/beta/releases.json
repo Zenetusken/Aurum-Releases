@@ -1,6 +1,28 @@
 [
   {
     "channel": "beta",
+    "notes": "## Before updating\n\nSave an encrypted workspace backup in **Settings \u2192 System**. If you use Python strategies, start Docker and select **Prepare isolated worker** when prompted to rebuild the worker with updated isolation checks. Reopen your workspace after preparation finishes. Rule-based strategies work without Docker.\n\n## What changed\n\n- When a price is missing, Overview shows the subtotal of priced holdings and cash. Open an excluded ticker to investigate or select **Retry missing quotes**. The last fully verified balance appears separately with its timestamp.\n- Balance changes include deposits and withdrawals since the previous trading close, including weekend activity. Today's investment result excludes those transfers. For example, a C$500 Sunday deposit and a C$50 Monday gain increase the balance by C$550 while Monday's investment gain remains C$50.\n- Home, Overview, Holdings and Performance check the listing, currency and trading session before counting a price. A verified close can replace a stale quote.\n- Transferred holdings with unknown costs keep that status through partial sales. A documented zero cost remains valid. Figures that can be calculated without a missing exchange rate stay visible.\n- Switching accounts or losing access clears the previous account's figures from view. Incomplete settlement data no longer marks cash as settled.\n- Demo and Practice use the same New York trading day across time zones. Paper strategies retry when opening split data is late. Fund prices and USD FundSERV listings follow their own pricing schedules and currencies.\n- Transaction edits, tax exports and duplicate accounts preserve gaps in historical cost and currency data. Paper accounts handle withholding tax and same-day dividend payments more accurately.\n- Python strategies run with stricter isolation and desktop logs hide more sensitive information. Strategy Lab, Decision Journal and Saved Articles keep your latest selection when an earlier request finishes late.\n\n## Installation\n\nChoose the Windows x64 EXE or the Linux x64 DEB or RPM for your distribution. Windows may show an unknown publisher warning because this beta has no Authenticode publisher signature. Keep device protections enabled. All three installers have detached OpenPGP signatures and signed update metadata.",
+    "published": "2026-12-30",
+    "revision": "c8b0ec285938c1bbf6e14ca5a5a7927b118b4354",
+    "schema": "022",
+    "version": "2.1.0-beta.24",
+    "files": {
+      "linux-x64.deb": {
+        "bytes": 195887812,
+        "sha256": "68460294d483dbf8b7ed4959bf4cf39deafb47073d3c2c16ff43a9612c8204c8"
+      },
+      "linux-x64.rpm": {
+        "bytes": 175576913,
+        "sha256": "3f39f9f27437c62cc56c84dd5e54ed2e87e562c0e8ad31b6d765ca7b589303f6"
+      },
+      "win32-x64.exe": {
+        "bytes": 184967126,
+        "sha256": "c7986cc3815e134dc2f1af7d3c25fab508b7920f0d10938815ee58e1329fcec4"
+      }
+    }
+  },
+  {
+    "channel": "beta",
     "notes": "## Before updating\n\nSave an encrypted workspace backup in **Settings \u2192 System**. If you use Python strategies and Aurum asks you to prepare the worker again, start Docker, select **Prepare isolated worker**, then reopen your workspace. Older workspaces need this step once. Rule-based strategies work without Docker.\n\n## What changed\n\n- Home and Trade Planning now use posted cash for today's balances and shortfalls. Daily results separate currency conversion costs, debit interest and investment income. Missing exchange rates leave affected amounts unavailable.\n- Canadian FundSERV listings now follow Canadian trading sessions. Replay and the ledger use the same withholding estimates for USD distributions.\n- Search applies regional filters before limiting results. Watchlist returns use complete periods, and Compare shows prices and changes from the same observation.\n- Journal filters stay in place as you edit or change pages. Delayed quotes and strategy checks no longer replace newer selections.\n- Strategy rules catch incompatible comparisons. The desktop app checks that the Python worker matches the installed version and recovers if an update disappears during restart.\n\n## Installation\n\nChoose the Windows x64 EXE or the Linux x64 DEB or RPM for your distribution. Windows may show an unknown publisher warning because this beta has no Authenticode publisher signature. Keep device protections enabled. All three installers have detached OpenPGP signatures and signed update metadata.",
     "published": "2026-12-29",
     "revision": "305e12d7e2b306971529eedede7c0b26852c3aab",
@@ -19,7 +41,8 @@
         "bytes": 184930480,
         "sha256": "1f18fec39e85b0a75a6ea68c8147a15d4480cb472996d33b9532eb449855e92a"
       }
-    }
+    },
+    "supported": false
   },
   {
     "channel": "beta",

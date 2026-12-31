@@ -1,6 +1,28 @@
 [
   {
     "channel": "beta",
+    "notes": "## Aurum 2.1.0 beta 28\n\nThis update fixes pre-split valuations, historical transfers, currency-specific prices and statement approvals after a restart. It also keeps pending practice strategies intact with Labs off and prevents an older session response from replacing a newer sign-in.\n\nStatement actions stay visible while scrolling. Desktop quote preferences take effect immediately. Public data and manual prices work without provider keys. Yahoo remains an optional opt-in.\n\n## Before upgrading\n\nBack up the workspace. A full encrypted archive includes the ledger and market warehouse. If the combined payload exceeds 256 MiB, a ledger-only export omits manual prices. Keep a separate warehouse copy and the original workspace. Restore checks warehouse files before switching. If Data Collectors reports legacy manual prices, use the recovery procedure in the runbook.\n\nUse the Windows x64 EXE or Linux x64 DEB or RPM. Verify the detached OpenPGP signature and checksum before installing. Windows may report an unknown publisher because this beta lacks Authenticode signing. Leave system protections enabled. The beta update channel verifies signed metadata.",
+    "published": "2026-12-31",
+    "revision": "5016f41d5aa6b721d86a9bac7166ece7f1cd1dd7",
+    "schema": "023",
+    "version": "2.1.0-beta.28",
+    "files": {
+      "linux-x64.deb": {
+        "bytes": 195650912,
+        "sha256": "fabec4b3f7049bdc5d55bf192e26cb459461e4d490fe3124ea03dd947ac1128a"
+      },
+      "linux-x64.rpm": {
+        "bytes": 175451273,
+        "sha256": "bb3421fcf68febd44a729fadfa8619f804970a4337130343c39764695d53b569"
+      },
+      "win32-x64.exe": {
+        "bytes": 184820066,
+        "sha256": "631d80d57aa14f10b2c17f58440a711c7d3432082d37c8300c33907a4d6d87de"
+      }
+    }
+  },
+  {
+    "channel": "beta",
     "notes": "## Aurum 2.1.0 beta 27\n\nImport holdings, transactions or a statement and check the results in one place. Review portfolio diversification in Performance, open Alerts from anywhere with command search, and compare up to five listings side by side. Experimental strategies and models are under Labs, which starts off.\n\nPublic data sources and local imports work without provider keys. Yahoo starts off on new installations and upgrades without a saved preference. Explicit opt-ins are preserved. Expect missing price data for some listings and use statement prices for manual NAVs. Optional AI summaries support self-hosted Ollama only.\n\n## Installation and recovery\n\nBack up your workspace before upgrading. Full desktop backups preserve the market warehouse with your ledger. A ledger-only export excludes manual prices. Restore now validates the market warehouse before switching workspaces. Keep the original workspace if you have an older ledger-only archive. Check Data Collectors for a legacy manual price warning before relying on historical valuations.\n\nChoose the Windows x64 EXE or Linux x64 DEB or RPM. Verify the detached OpenPGP signature and checksum before installation. Windows may show an unknown publisher warning because this beta has no Authenticode signature. Keep system protections enabled. The beta update channel also verifies signed metadata.",
     "published": "2026-12-31",
     "revision": "274813b9d4e9271a015f1d5e0d097b6f2ecb8496",
@@ -19,7 +41,8 @@
         "bytes": 184821838,
         "sha256": "e0f338c81acff076251af80c69bf35d8fd65efd18d05e3dc6b052d9ca1ba8ec3"
       }
-    }
+    },
+    "supported": false
   },
   {
     "channel": "beta",

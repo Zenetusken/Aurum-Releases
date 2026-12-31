@@ -1,6 +1,28 @@
 [
   {
     "channel": "beta",
+    "notes": "## Aurum 2.1.0 beta 27\n\nImport holdings, transactions or a statement and check the results in one place. Review portfolio diversification in Performance, open Alerts from anywhere with command search, and compare up to five listings side by side. Experimental strategies and models are under Labs, which starts off.\n\nPublic data sources and local imports work without provider keys. Yahoo starts off on new installations and upgrades without a saved preference. Explicit opt-ins are preserved. Expect missing price data for some listings and use statement prices for manual NAVs. Optional AI summaries support self-hosted Ollama only.\n\n## Installation and recovery\n\nBack up your workspace before upgrading. Full desktop backups preserve the market warehouse with your ledger. A ledger-only export excludes manual prices. Restore now validates the market warehouse before switching workspaces. Keep the original workspace if you have an older ledger-only archive. Check Data Collectors for a legacy manual price warning before relying on historical valuations.\n\nChoose the Windows x64 EXE or Linux x64 DEB or RPM. Verify the detached OpenPGP signature and checksum before installation. Windows may show an unknown publisher warning because this beta has no Authenticode signature. Keep system protections enabled. The beta update channel also verifies signed metadata.",
+    "published": "2026-12-31",
+    "revision": "274813b9d4e9271a015f1d5e0d097b6f2ecb8496",
+    "schema": "023",
+    "version": "2.1.0-beta.27",
+    "files": {
+      "linux-x64.deb": {
+        "bytes": 195644884,
+        "sha256": "564bc18c59d96f5fbae07b5836b8ccffc3662748d9104418fab1805e3405a9ef"
+      },
+      "linux-x64.rpm": {
+        "bytes": 175461897,
+        "sha256": "2ffee17f3f5e055084948203a30c9fb3892affae6e2ae5720aba192593c51cfa"
+      },
+      "win32-x64.exe": {
+        "bytes": 184821838,
+        "sha256": "e0f338c81acff076251af80c69bf35d8fd65efd18d05e3dc6b052d9ca1ba8ec3"
+      }
+    }
+  },
+  {
+    "channel": "beta",
     "notes": "## Before updating\n\nSave an encrypted workspace backup in **Settings \u2192 System**. This update adds schema migration `023` to preserve verified zero-cost holdings across duplicated accounts and backups. If you use Python strategies, start Docker and select **Prepare isolated worker** when prompted to rebuild the worker with updated NumPy math support and isolation hardening. Rule-based strategies work without Docker.\n\n## What changed\n\n- **Market quotes and live pricing:** Holdings, Portfolio Detail and Overview now share full session-state checks (`marketState`), preventing closed-session sub-close quotes from being flagged stale in the UI. Mutual fund UTC-midnight NAVs and 24/7 crypto quotes stay eligible across quant-engine and frontend views, single-quote deduplication no longer caches pre-cutoff quotes across close boundaries, manual quote retries no longer coalesce onto non-retry gateway requests, and HTTP 429 retry limits are displayed directly in Overview status alerts.\n- **Gateway recovery and archive validation:** Custom user-imported prices (such as FundSERV NAVs) and valid intraday prior-day archive quotes stay available when live batch lookups omit a symbol, while mismatched-exchange archive rows are filtered out even during provider outages.\n- **Paper trading and comparisons:** Existing paper accounts with manual or edited FX conversions created before beta 24 stay verified on upgrade. Split-dividend pre-copy captures, orphaned FundSERV corporate-action currency guards for strategies, partial-coverage benchmark splits, and corporate-action outage warnings now fail closed accurately.\n- **Tax-lot exports, duplication and trade plans:** Mixed-FX USD tax-lot exports keep recorded purchase FX rates and CAD lot costs intact while withholding ROC-tainted unknown-basis lots. Duplicating or restoring verified `$0` cost-basis holdings preserves their verified status without locking edits, and concentration advisories no longer false-fire when trimming positions in underwater or partially priced accounts.\n- **Strategy sandbox, UI polish and desktop logs:** Python strategies can use allowlisted `np.linalg` and `np.fft` helpers while runtime frame cleanup, audit-hook coverage, lone-surrogate handling and numeric weight validation are tighter. Strategy Lab preserves in-flight backtests and selection state across saves, Search and Compare keep USD/CAD symbols and live badges consistent, Overview narratives handle half-cent ties and multi-day holiday FX cleanly, and desktop log redaction protects `DB_ENCRYPTION_KEY`, multi-word passphrases and secondary cookies without corrupting plain-English messages.\n\n## Installation\n\nChoose the Windows x64 EXE or the Linux x64 DEB or RPM for your distribution. Windows may show an unknown publisher warning because this beta has no Authenticode publisher signature. Keep device protections enabled. All three installers have detached OpenPGP signatures and signed update metadata.",
     "published": "2026-12-30",
     "revision": "89610889dfcb1b79f2c122d7a24a9040ca1ff504",
@@ -19,7 +41,8 @@
         "bytes": 184945428,
         "sha256": "c7dd63bfe153e818a676878a615ce44d5d1f14b79c9816426c9f9117e093528a"
       }
-    }
+    },
+    "supported": false
   },
   {
     "channel": "beta",

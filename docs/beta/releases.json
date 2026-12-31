@@ -1,6 +1,28 @@
 [
   {
     "channel": "beta",
+    "notes": "## Aurum 2.1.0 beta 29\n\nWeekend and holiday valuations now use the most recent available close across saved and current prices. Importing prices for Canadian listings with mixed punctuation clears stale chart data.\n\nAccounting reports refresh when another tab changes the ledger and when you return to the window. Market Overview and Top Movers refresh when you change quote settings, even outside trading hours. News shows a loading state on first open.\n\nPublic sources and manual imports work without provider keys. Yahoo public data remains off by default. Desktop diagnostics now record warehouse shutdown failures that interrupt a backup.\n\n## Before upgrading\n\nBack up the workspace. A full encrypted archive includes the ledger and market warehouse. If the combined payload exceeds 256 MiB, a ledger-only export omits manual prices. Keep a separate warehouse copy and the original workspace. Restore checks warehouse files before switching. If Data Collectors reports legacy manual prices, use the recovery procedure in the runbook.\n\nUse the Windows x64 EXE or Linux x64 DEB or RPM. Verify the detached OpenPGP signature and checksum before installing. Windows may report an unknown publisher because this beta lacks Authenticode signing. Leave system protections enabled. The beta update channel verifies signed metadata.",
+    "published": "2026-12-31",
+    "revision": "dda7512321da5552aebd00e9ff9d086e9bb77694",
+    "schema": "023",
+    "version": "2.1.0-beta.29",
+    "files": {
+      "linux-x64.deb": {
+        "bytes": 195652140,
+        "sha256": "d1ec7fceb85000ec86f119f1a31a2b7e81c5acb4d18336a593f58d712b8388c5"
+      },
+      "linux-x64.rpm": {
+        "bytes": 175487921,
+        "sha256": "8f6ca62ef8d4883404cbd0babd62c1253483b1fd7acd0f55462756dad265127f"
+      },
+      "win32-x64.exe": {
+        "bytes": 184808639,
+        "sha256": "89a74e6c75e70a3707cc68cb35a0d6adadfb937b18ae630f7a2016154a662a92"
+      }
+    }
+  },
+  {
+    "channel": "beta",
     "notes": "## Aurum 2.1.0 beta 28\n\nThis update fixes pre-split valuations, historical transfers, currency-specific prices and statement approvals after a restart. It also keeps pending practice strategies intact with Labs off and prevents an older session response from replacing a newer sign-in.\n\nStatement actions stay visible while scrolling. Desktop quote preferences take effect immediately. Public data and manual prices work without provider keys. Yahoo remains an optional opt-in.\n\n## Before upgrading\n\nBack up the workspace. A full encrypted archive includes the ledger and market warehouse. If the combined payload exceeds 256 MiB, a ledger-only export omits manual prices. Keep a separate warehouse copy and the original workspace. Restore checks warehouse files before switching. If Data Collectors reports legacy manual prices, use the recovery procedure in the runbook.\n\nUse the Windows x64 EXE or Linux x64 DEB or RPM. Verify the detached OpenPGP signature and checksum before installing. Windows may report an unknown publisher because this beta lacks Authenticode signing. Leave system protections enabled. The beta update channel verifies signed metadata.",
     "published": "2026-12-31",
     "revision": "5016f41d5aa6b721d86a9bac7166ece7f1cd1dd7",
@@ -19,7 +41,8 @@
         "bytes": 184820066,
         "sha256": "631d80d57aa14f10b2c17f58440a711c7d3432082d37c8300c33907a4d6d87de"
       }
-    }
+    },
+    "supported": false
   },
   {
     "channel": "beta",

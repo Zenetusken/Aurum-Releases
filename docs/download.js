@@ -204,13 +204,13 @@ function versionEntry(release, index) {
   if (typeof version !== 'string' || !files || typeof files !== 'object') throw Error('Missing version');
   if (beta) {
     const parts = version.split('-beta.');
-    const legacyWinBeta = release.channel === 'windows-beta';
+    const legacyWinBeta = index > 0 && release.channel === 'windows-beta';
     if ((release.channel !== 'beta' && !legacyWinBeta) || parts.length !== 2 || !stable.test(parts[0]) ||
         !/^[1-9]\d{0,4}$/.test(parts[1]) || Number(parts[1]) > 65535) {
       throw Error('Invalid beta');
     }
     if (index === 0) {
-      const expected = legacyWinBeta ? [windows] : Object.keys(platforms);
+      const expected = Object.keys(platforms);
       if (Object.keys(files).length !== expected.length || expected.some(id => !files[id])) {
         throw Error('Incomplete beta files');
       }
@@ -227,7 +227,7 @@ function versionEntry(release, index) {
   for (const [platform, [name]] of Object.entries(platforms)) {
     const file = files[platform];
     if (!file) {
-      if (index === 0 && (!beta || release.channel === 'beta')) throw Error('Incomplete checksums');
+      if (index === 0) throw Error('Incomplete checksums');
       continue;
     }
     if (!/^[0-9a-f]{64}$/.test(file.sha256) || !Number.isSafeInteger(file.bytes) || file.bytes < 1 || file.bytes >= 2 ** 31) {
@@ -300,7 +300,7 @@ async function load() {
 
   if (select) {
     for (const [id, [name]] of Object.entries(platforms)) {
-      if (!beta || files[id]) select.add(new Option(name, id));
+      select.add(new Option(name, id));
     }
     const preferred = defaultPlatform(client, files);
     if (preferred && files[preferred]) select.value = preferred;
